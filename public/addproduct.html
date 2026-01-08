@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Add Product — LOCADO</title>
+
+  <!-- Main styles -->
+  <link rel="stylesheet" href="addproduct.css" />
+
+  <!-- garments-data.js must be loaded before addproduct.js -->
+  <script src="garments-data.js" defer></script>
+  <script src="addproduct.js" defer></script>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <h1 class="brand">Add New Product</h1>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <!-- Category + garment -->
+      <div class="row">
+        <div class="col">
+          <label class="label">Select Category *</label>
+          <select id="categorySelect" class="field">
+            <option value="">-- Choose Category --</option>
+            <option value="men">Men</option>
+            <option value="women">Women</option>
+            <option value="kids_boys">Boys</option>
+            <option value="kids_girls">Girls</option>
+            <option value="baby">Baby (0–3 yrs)</option>
+          </select>
+        </div>
+
+        <div class="col">
+          <label class="label">Select Garment *</label>
+          <input id="garmentSearch" class="field" type="text" placeholder="Search garment..." autocomplete="off" />
+          <div id="garmentList" class="dropdown"></div>
+          <button id="addNewGarmentBtn" class="btn small hidden">Add "<span id="newGarmentName"></span>"</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <!-- Sizes -->
+      <label class="label">Sizes Available *</label>
+      <div class="sizes-panel">
+        <label class="checkbox-inline"><input id="sizeAll" type="checkbox" /> All Sizes Available</label>
+        <div id="sizesList" class="sizes-list" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <!-- Fabric / Price / Desc -->
+      <div class="row">
+        <div class="col">
+          <label class="label">Fabric *</label>
+          <input id="fabricInput" class="field" placeholder="Eg: Cotton, Polyester, Silk" />
+        </div>
+        <div class="col small-col">
+          <label class="label">Price (₹) *</label>
+          <input id="priceInput" class="field" type="number" min="0" placeholder="Enter price" />
+        </div>
+      </div>
+
+      <label class="label">Description *</label>
+      <textarea id="descInput" class="field" rows="4" placeholder="Add material, fit, wash care..."></textarea>
+    </section>
+
+    <section class="card">
+      <!-- Photos -->
+      <label class="label">Product Photos * <small class="muted">(mobile: choose camera or gallery)</small></label>
+
+      <div class="photos-row">
+        <div id="photoUploadBox" class="upload-box" title="Click to add photos">
+          <div class="upload-inner">
+            <div class="camera-ico">📷</div>
+            <div class="upload-text">Tap to upload / take photo</div>
+            <div class="upload-hint">Max 6 images — compressed before upload</div>
+          </div>
+        </div>
+
+        <input id="photoInput" type="file" accept="image/*" capture="environment" multiple style="display:none" />
+
+        <div id="preview" class="preview-grid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="card actions">
+      <button id="saveBtn" class="btn primary">Save Product</button>
+    </section>
+  </main>
+
+</body>
+</html>

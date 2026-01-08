@@ -1,0 +1,413 @@
+/* ===========================================
+   THEME VARIABLES
+=========================================== */
+:root {
+  --accent: #ff9a59;
+  --accent-dark: #e67432;
+  --nav-bg: #0f1720;
+  --text-main: #111;
+  --text-muted: #555;
+  --border-light: #e5e7eb;
+  --page-bg: #ffffff;
+}
+
+/* ===========================================
+   RESET & BASE
+=========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  width: 100%;
+  background: var(--page-bg);
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+  color: var(--text-main);
+  overflow-x: hidden;
+  font-size: 16px;
+}
+
+/* ===========================================
+   NAVBAR
+=========================================== */
+/* ==========================
+   PROFILE DROPDOWN FIX
+========================== */
+
+.hidden {
+  display: none !important;
+}
+
+.account-dropdown {
+  position: absolute;
+  right: 0;
+  top: 48px;
+  width: 240px;
+  background: #121926;
+  border-radius: 12px;
+  padding: 14px;
+  box-shadow: 0 12px 28px rgba(0,0,0,0.25);
+  z-index: 999;
+}
+
+.acc-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255,255,255,0.1);
+  margin-bottom: 10px;
+}
+
+.acc-header img {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+}
+
+.acc-header p {
+  font-weight: 600;
+  color: #fff;
+}
+
+.acc-header small {
+  color: #aaa;
+  font-size: 13px;
+}
+
+.acc-links a {
+  display: block;
+  padding: 8px 0;
+  color: #fff;
+  text-decoration: none;
+  font-size: 15px;
+}
+
+.acc-links a:hover {
+  color: var(--accent);
+}
+
+.acc-links .logout {
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+.nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 200;
+  background: var(--nav-bg);
+  color: white;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+}
+
+.nav-left, .nav-center, .nav-right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.brand-logo {
+  width: 56px;
+  height: 56px;
+  background: #fff;
+  padding: 8px;
+  border-radius: 10px;
+}
+
+.brand-title {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.brand-sub {
+  font-size: 13px;
+  color: #e2e8f0;
+}
+
+/* Search */
+.search-form {
+  display: flex;
+  width: 520px;
+  max-width: 55vw;
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px 14px;
+  border-radius: 6px 0 0 6px;
+  border: 1px solid rgba(255,255,255,0.15);
+  background: rgba(255,255,255,0.08);
+  color: white;
+}
+
+.search-input::placeholder {
+  color: rgba(255,255,255,0.65);
+}
+
+.search-btn {
+  padding: 12px 16px;
+  background: var(--accent);
+  border: none;
+  border-radius: 0 6px 6px 0;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Buttons */
+.btn-primary {
+  background: var(--accent);
+  padding: 10px 14px;
+  border-radius: 8px;
+  border: none;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Profile */
+.profile-wrapper {
+  position: relative;
+}
+
+.profile-btn {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+/* ===========================================
+   HERO SECTION (ANIMATED IMAGE)
+=========================================== */
+.hero-blend {
+  position: relative;
+  height: 72vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url("wedding-1.jpg");
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+}
+
+.hero-blend::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: inherit;
+  background-size: cover;
+  background-position: center;
+  animation: slowZoom 18s ease-in-out infinite alternate;
+  z-index: 0;
+}
+
+@keyframes slowZoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    rgba(20,20,30,0.55),
+    rgba(255,190,200,0.45)
+  );
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 900px;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.hero-tag {
+  font-size: 14px;
+  letter-spacing: 1px;
+  color: #ff4f7a;
+  font-weight: 600;
+  margin-bottom: 14px;
+  display: inline-block;
+}
+
+.hero-content h1 {
+  font-size: clamp(36px, 5vw, 64px);
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.hero-content p {
+  font-size: 18px;
+  line-height: 1.6;
+  color: #222;
+  margin-bottom: 28px;
+}
+
+.hero-btn {
+  background: #ff7a2f;
+  color: #fff;
+  padding: 14px 36px;
+  border-radius: 999px;
+  border: none;
+  font-size: 18px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.hero-btn:hover {
+  background: #ff5e00;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.2);
+}
+
+/* ===========================================
+   CATEGORIES (CALM AMAZON STYLE)
+=========================================== */
+.categories {
+  margin: 40px auto;
+  text-align: center;
+}
+
+.categories h2 {
+  font-size: 24px;
+  font-weight: 800;
+  margin-bottom: 16px;
+}
+
+.cat-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 14px;
+}
+
+.cat-box {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 18px;
+  padding: 16px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+  transition: 0.2s ease;
+}
+
+.cat-box:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.1);
+}
+
+/* ===========================================
+   STORES
+=========================================== */
+.stores-section {
+  max-width: 1600px;
+  margin: 30px auto;
+}
+
+.store-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 18px;
+}
+
+.store-card {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+  transition: 0.2s ease;
+  cursor: pointer;
+}
+
+.store-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.12);
+}
+
+.store-card h3 {
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.store-card p {
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+/* ===========================================
+   SEARCH RESULTS
+=========================================== */
+#searchSection {
+  padding: 24px 30px;
+}
+
+#productResults {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+  max-width: 1200px;
+  margin: auto;
+}
+
+.product-card {
+  background: #fff;
+  border: 1px solid var(--border-light);
+  border-radius: 16px;
+  padding: 10px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+  transition: 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 26px rgba(0,0,0,0.15);
+}
+
+.img-box {
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  background: #f5f5f5;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-title {
+  font-size: 15px;
+  font-weight: 700;
+  margin: 6px 0;
+}
+
+/* ===========================================
+   RESPONSIVE
+=========================================== */
+@media (max-width: 768px) {
+  .nav-center { display: none; }
+  .hero-blend { height: 65vh; }
+}

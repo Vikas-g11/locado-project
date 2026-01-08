@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Verify OTP - Locado</title>
+  <link rel="stylesheet" href="login.css">
+</head>
+<body>
+  <div class="auth-container">
+    <img src="logo.png" alt="Locado Logo" width="80" style="margin-bottom: 15px;">
+    <h2>Verify OTP</h2>
+    <p style="color:#6b7280; margin-bottom:20px;">Enter the 6-digit code sent to your email.</p>
+
+    <form id="otpForm">
+      <input type="text" id="otpInput" placeholder="Enter OTP" maxlength="6" required />
+      <button type="submit">Verify OTP</button>
+    </form>
+
+    <p><a href="forgotpassword.html" style="color:#4f46e5; text-decoration:none;">Back</a></p>
+  </div>
+
+  <script>
+    document.getElementById("otpForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const otp = document.getElementById("otpInput").value.trim();
+      const email = localStorage.getItem("resetEmail"); // from forgot page
+
+      try {
+        const response = await fetch("http://localhost:5000/api/verify-otp", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ email, otp }),
+        });
+
+        const data = await response.json();
+        alert(data.message);
+
+        if (response.ok) {
+          window.location.href = "resetpassword.html";
+        }
+      } catch (error) {
+        console.error("OTP verification failed:", error);
+        alert("Something went wrong. Please try again.");
+      }
+    });
+  </script>
+</body>
+</html>

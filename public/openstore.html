@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Open Store</title>
+  <link rel="stylesheet" href="setupstore.css" />
+</head>
+<body>
+  <div class="container" style="max-width:720px;margin:40px auto;">
+    <h2>Open your Store</h2>
+
+    <form id="openStoreForm" autocomplete="off">
+      <input id="openEmail" type="email" required placeholder="Store email" />
+      <input id="openPassword" type="password" required placeholder="Password" />
+      <!-- IMPORTANT: type="button" so pressing it doesn't try to submit the form twice -->
+      <button id="openStoreBtn" type="button" class="btn-create disabled" disabled>Open Store</button>
+      <p id="openError" style="color:#d9534f; font-size:14px; margin-top:8px;"></p>
+    </form>
+  </div>
+
+  <script>
+    (function () {
+      // for debugging: open browser console (F12) and check logs
+      console.log("openstore.html script loaded");
+
+      // --- Prefill email coming from other pages (if any) ---
+      try {
+        const params = new URLSearchParams(location.search);
+        const pre = params.get("email");
+        if (pre) {
+          document.getElementById("openEmail").value = decodeURIComponent(pre);
+          console.log("prefilled email:", decodeURIComponent(pre));
+        }
+      } catch (err) {
+        console.warn("prefill email failed", err);
+      }
+
+      // --- DOM elements ---
+      const form = document.getElementById("openStoreForm");
+      const emailInput = document.getElementById("openEmail");
+      const passInput = document.getElementById("openPassword");
+      const btn = document.getElementById("openStoreBtn");
+      const msg = document.getElementById("openError");
+
+      // --- helper to show error/message ---
+      function showMsg(text) {
+        msg.textContent = text || "";
+      }
+
+      // --- Enable/Disable Open Store Button ---
+      function validateInputs() {
+        showMsg(""); // clear old errors
+        const ok = emailInput.value.trim() !== "" && passInput.value.trim() !== "";
+        btn.disabled = !ok;
+        btn.classList.toggle("disabled", !ok);
+      }
+
+      // run on load (important when email was prefixed)
+      validateInputs();
+
+      emailInput.addEventListener("input", validateInputs);
+      passInput.addEventListener("input", validateInputs);
+
+      // Handle pressing Enter inside the form (submit)
+      form.addEventListener("submit", async (e) => {
+        // prevent default navigation and funnel to same handler
+        e.preventDefault();
+        // call the same logic as button click
+        await handleOpenStore();
+      });
+
+      // click handler
+      btn.addEventListener("click", async (e) => {
+        e.preventDefault();
+        await handleOpenStore();
+      });
+
+      async function handleOpenStore() {
+        showMsg("");
+        const email = emailInput.value.trim();
+        const password = passInput.value.trim();
+
+        if (!email || !password) {
+          showMsg("Please enter email and password.");
+          return;
+        }
+
+        // debug
+        console.log("Open-store attempt", { email });
+
+        try {
+          const res = await fetch("/api/open-store", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ email, password })
+          });
+
+          let data;
+          try { data = await res.json(); } catch (err) { data = {}; console.error("invalid json response", err); }
+
+          console.log("/api/open-store response", res.status, data);
+
+          if (!res.ok) {
+            // backend often returns 401 with { ok: false, message: ... }
+            showMsg(data.message || "Login failed. Check credentials.");
+            return;
+          }
+
+          // backend returns { ok: true, storeId: "..." }
+          if (!data.ok) {
+            showMsg(data.message || "Wrong credentials. Try again!");
+            return;
+          }
+
+          // Success -> save storeId and redirect to add-product (same path used by server)
+          localStorage.setItem("storeId", data.storeId);
+          // use canonical path used throughout project
+          window.location.href = `/add-product?storeId=${encodeURIComponent(data.storeId)}`;
+        } catch (err) {
+          console.error("network/open-store error:", err);
+          showMsg("Network error. Try again.");
+        }
+      }
+
+      // final debug
+      console.log("openstore.js ready");
+    })();
+  </script>
+</body>
+</html>

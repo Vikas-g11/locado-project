@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LOCADO — Create Account</title>
+
+  <link rel="stylesheet" href="/style.css"/>
+
+  <style>
+    body {
+      background: #f8f9ff;
+      font-family: Arial, sans-serif;
+    }
+
+    .signup-page {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+    }
+
+    .signup-container {
+      width: 100%;
+      max-width: 420px;
+      background: white;
+      padding: 30px;
+      border-radius: 14px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+    }
+
+    .signup-container h2 {
+      text-align: center;
+      margin-bottom: 20px;
+      color: #222;
+    }
+
+    .signup-container input {
+      width: 100%;
+      margin-bottom: 14px;
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 16px;
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px;
+      background: #ff8800;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 17px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .btn-primary:hover {
+      background: #e67200;
+    }
+
+    .signin-link {
+      text-align: center;
+      margin-top: 15px;
+      color: #444;
+    }
+    .signin-link a {
+      color: #ff8800;
+      font-weight: bold;
+    }
+
+    #signupMsg {
+      text-align: center;
+      color: crimson;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+  </style>
+
+</head>
+
+<body>
+  <main class="signup-page">
+    <div class="signup-container">
+      <h2>Create Your Account</h2>
+
+      <form id="signupForm">
+        <input type="text" id="signupName" placeholder="Full Name" required />
+        <input type="email" id="signupEmail" placeholder="Email" required />
+        <input type="password" id="signupPassword" placeholder="Password" required />
+        <input type="password" id="signupConfirm" placeholder="Confirm Password" required />
+
+        <button type="submit" class="btn-primary">Sign Up</button>
+      </form>
+
+      <p class="signin-link">Already have an account? <a href="/login.html">Login</a></p>
+      <p id="signupMsg"></p>
+    </div>
+  </main>
+
+  <script>
+    document.getElementById("signupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById("signupName").value.trim();
+      const email = document.getElementById("signupEmail").value.trim();
+      const pass = document.getElementById("signupPassword").value.trim();
+      const confirm = document.getElementById("signupConfirm").value.trim();
+      const msg = document.getElementById("signupMsg");
+      msg.textContent = "";
+
+      if (pass !== confirm) {
+        msg.textContent = "Passwords do not match.";
+        return;
+      }
+
+      try {
+        const res = await fetch("/api/signup", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name, email, password: pass, role: "customer" })
+        });
+
+        const data = await res.json();
+
+        if (!res.ok || !data.ok) {
+          msg.textContent = data.message || "Signup failed!";
+          return;
+        }
+
+        // Save user
+        localStorage.setItem("userId", data.userId);
+        localStorage.setItem("role", "customer");
+
+        // Redirect
+        window.location.href = "/";
+      } catch (err) {
+        msg.textContent = "Network error. Try again.";
+      }
+    });
+  </script>
+  <script src="/signup.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Store – LOCADO</title>
+
+  <!-- GLOBAL STYLES -->
+  <link rel="stylesheet" href="style.css" />
+
+  <!-- NEW STORE PAGE STYLES -->
+  <link rel="stylesheet" href="store.css" />
+</head>
+
+<body>
+
+  <!-- NAVBAR (same look as home) -->
+  <header class="nav-wrap">
+    <div class="nav-left">
+      <a href="/" class="brand">
+        <img src="logo.png" class="brand-logo" alt="LOCADO" />
+        <span class="brand-title">LOCADO</span>
+      </a>
+    </div>
+  </header>
+
+  <!-- STORE PAGE WRAPPER -->
+  <main class="store-container">
+
+    <!-- STORE INFO -->
+    <section class="store-info">
+      <h1 id="storeName" class="store-title">Store Name</h1>
+      <p id="storeAddress" class="store-address">Address here</p>
+      <p id="storeContact" class="store-contact"></p>
+    </section>
+
+    <!-- PRODUCTS GRID -->
+    <section class="products-section">
+      <h2 class="section-title">Products</h2>
+
+      <div id="productsGrid" class="products-grid">
+        <!-- cards inserted by JS -->
+      </div>
+
+      <div id="emptyMsg" class="empty-msg" style="display:none;">
+        No products yet. This store hasn't added items.
+      </div>
+    </section>
+
+  </main>
+
+  <script src="store-products.js"></script>
+</body>
+</html>

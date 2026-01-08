@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Item — Locado</title>
+  <link rel="stylesheet" href="item.css" />
+</head>
+<body>
+  <main class="item-main">
+    <a href="/addproduct.html" class="back">← Back to Dashboard</a>
+    <div id="itemWrap" class="card">
+      <div id="gallery" class="gallery"></div>
+      <div id="details" class="details"></div>
+    </div>
+  </main>
+
+  <script>
+    (async function(){
+      const params = new URLSearchParams(location.search);
+      const productId = params.get("productId");
+      if (!productId) {
+        document.getElementById("itemWrap").innerHTML = "<p>Invalid product id.</p>";
+        return;
+      }
+      try {
+        // we don't have /api/product/:id so fetch all and find. (server has /api/products)
+        const storeId = localStorage.getItem("storeId");
+        const res = await fetch(`/api/products?storeId=${encodeURIComponent(storeId)}`);
+        const j = await res.json();
+        const product = (j.products || []).find(p => p._id === productId);
+        if (!product) {
+          document.getElementById("itemWrap").innerHTML = "<p>Product not found.</p>";
+          return;
+        }
+
+        const gallery = document.getElementById("gallery");
+        const details = document.getElementById("details");
+        gallery.innerHTML = "";
+        (product.images || []).forEach(src=>{
+          const img = document.createElement("img");
+          img.src = src;
+          gallery.appendChild(img);
+        });
+
+        details.innerHTML = `
+          <h2>${product.name || product.category}</h2>
+          <div class="meta">${product.category} • ${Array.isArray(product.sizes)?product.sizes.join(", "):""}</div>
+          <div class="fabric">Fabric: ${product.fabric || "—"}</div>
+          <p class="desc">${product.desc || "No description"}</p>
+        `;
+
+      } catch (err) {
+        console.error(err);
+        document.getElementById("itemWrap").innerHTML = "<p>Failed to load product.</p>";
+      }
+    })();
+  </script>
+</body>
+</html>

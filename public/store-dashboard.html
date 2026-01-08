@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Store Dashboard | LOCADO</title>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="store-dashboard.css">
+</head>
+<body>
+
+<header class="nav-wrap">
+  <div class="nav-left">
+    <a class="brand" href="/">
+      <img src="logo.png" class="brand-logo">
+      <div class="brand-text">
+        <span class="brand-title">LOCADO</span>
+        <small class="brand-sub">Store Dashboard</small>
+      </div>
+    </a>
+  </div>
+</header>
+
+<main class="dash-container">
+
+  <section class="dash-header">
+    <h1 id="storeName">Store Dashboard</h1>
+    <button id="addProductBtn" class="btn-primary">+ Add New Product</button>
+  </section>
+
+  <section>
+    <h2>Your Products</h2>
+    <div id="productList" class="product-grid"></div>
+  </section>
+
+</main>
+
+<script src="store-dashboard.js"></script>
+</body>
+</html>

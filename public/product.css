@@ -1,0 +1,338 @@
+/* ---------------------------------------------------
+   Premium Modern E-Commerce UI for LOCADO
+--------------------------------------------------- */
+
+/* Background */
+body {
+  background: linear-gradient(135deg, #FFF4EA, #FFFFFF 60%);
+  font-family: Inter, system-ui, -apple-system;
+}
+
+/* MAIN LAYOUT */
+.product-container {
+  max-width: 1280px;
+  margin: 32px auto;
+  display: flex;
+  gap: 40px;
+  padding: 12px 20px;
+  animation: fadeIn .35s ease;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* LEFT PANEL --------------------------------------------------- */
+.left-panel {
+  width: 42%;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Wishlist Button (sticky) */
+.wishlist-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: white;
+  border: none;
+  font-size: 24px;
+  padding: 8px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+
+/* Thumbnail Row */
+.thumbs {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 6px;
+}
+
+.thumb-img {
+  width: 70px;
+  height: 70px;
+  object-fit: cover;
+  border-radius: 12px;
+  cursor: pointer;
+  border: 2px solid transparent;
+  background: #fff;
+  transition: .25s ease;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+}
+
+.thumb-img:hover,
+.thumb-img.active {
+  border-color: #FF6B2C;
+  transform: translateY(-3px);
+}
+
+/* Main Image Wrapper with Gradient */
+.main-image-wrapper {
+  background: linear-gradient(145deg, #FFE0CC, #FFF5E8);
+  border-radius: 26px;
+  padding: 22px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+}
+
+/* Main Product Image */
+.main-image-card {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.main-image {
+  max-width: 100%;
+  max-height: 480px;
+  object-fit: contain;
+  border-radius: 16px;
+  filter: drop-shadow(0 20px 28px rgba(0,0,0,0.12));
+}
+
+/* RIGHT PANEL --------------------------------------------------- */
+.right-panel {
+  width: 58%;
+  padding: 28px;
+  border-radius: 26px;
+}
+
+/* Glass Card */
+.glass-card {
+  background: rgba(255,255,255,0.7);
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 20px 40px rgba(0,0,0,0.12),
+    0 6px 14px rgba(0,0,0,0.05);
+}
+
+/* PRODUCT TITLE */
+.prod-title {
+  font-size: 30px;
+  font-weight: 800;
+  color: #1E1E1E;
+  margin-bottom: 6px;
+}
+
+/* Ratings */
+.rating-row {
+  font-size: 18px;
+  margin-bottom: 16px;
+  color: #FFA500;
+}
+
+#reviewCount {
+  font-size: 14px;
+  color: #555;
+  margin-left: 6px;
+}
+
+/* DESIGN */
+.prod-design {
+  font-size: 14px;
+  color: #777;
+  margin-bottom: 18px;
+}
+
+/* PRICE BOX ---------------------------------------------------- */
+.price-box {
+  padding: 20px;
+  border-radius: 20px;
+  margin-bottom: 20px;
+  position: relative;
+  border: 1px solid #F5D4B8;
+  background: linear-gradient(135deg, #FFF3E0, #FFFAF4);
+}
+
+.final-price {
+  font-size: 36px;
+  font-weight: 900;
+  color: #FF6B2C;
+}
+
+.mrp {
+  text-decoration: line-through;
+  color: #888;
+}
+
+.save {
+  color: #008F4C;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* Save Badge */
+.save-tag {
+  position: absolute;
+  top: -10px;
+  right: -10px;
+  background: #00B878;
+  color: white;
+  padding: 6px 12px;
+  font-size: 12px;
+  border-radius: 8px;
+  font-weight: 700;
+}
+
+/* COLOR + SIZE -------------------------------------------------- */
+.cs-row {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-bottom: 22px;
+}
+
+/* Color Dot */
+.color-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 2px solid #ccc;
+}
+
+/* Size Chips */
+.size-box {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.size-chip {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 2px solid #ddd;
+  background: #f8f8f8;
+  font-size: 14px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.size-chip:hover {
+  border-color: #FF6B2C;
+  background: #FFE7D8;
+}
+
+.size-chip.selected {
+  border-color: #FF6B2C;
+  background: #FF6B2C;
+  color: white;
+}
+
+/* SPEC BOX ------------------------------------------------------ */
+.spec-box {
+  background: #FAFAFA;
+  padding: 16px;
+  border-radius: 14px;
+  border: 1px solid #eee;
+  margin-bottom: 22px;
+}
+
+/* STORE INFO BOX ------------------------------------------------ */
+.store-info-box {
+  background: #FFFFFF;
+  border-radius: 16px;
+  padding: 18px;
+  box-shadow: 0 12px 24px rgba(0,0,0,0.08);
+  border: 1px solid #E4E6EB;
+  margin-bottom: 22px;
+}
+
+.store-info-box h3 {
+  margin-bottom: 10px;
+  font-size: 20px;
+}
+
+.store-name {
+  font-weight: 700;
+  font-size: 17px;
+  margin-bottom: 4px;
+}
+
+.store-address,
+.store-contact {
+  font-size: 14px;
+  color: #444;
+}
+
+.btn-store {
+  width: 100%;
+  margin-top: 12px;
+  padding: 12px;
+  border-radius: 999px;
+  background: #FF6B2C;
+  border: none;
+  font-weight: 700;
+  color: white;
+  cursor: pointer;
+}
+
+.gradient-btn {
+  width: 100%;
+  padding: 12px;
+  border-radius: 999px;
+  border: none;
+  margin-top: 10px;
+  font-weight: 700;
+  background: linear-gradient(145deg, #00B8A9, #00D8C6);
+  color: white;
+}
+
+/* ACTION BUTTONS ------------------------------------------------ */
+.action-row {
+  display: flex;
+  gap: 16px;
+  margin-bottom: 26px;
+}
+
+.btn-primary,
+.btn-secondary {
+  flex: 1;
+  padding: 14px;
+  font-size: 16px;
+  border-radius: 999px;
+  cursor: pointer;
+  border: none;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: linear-gradient(145deg, #FF6B2C, #FF8B55);
+  color: white;
+}
+
+.btn-secondary {
+  background: #FFE9C2;
+}
+
+.btn-primary:hover {
+  opacity: 0.9;
+}
+
+/* DESCRIPTION --------------------------------------------------- */
+.sub-heading {
+  font-size: 22px;
+  margin-bottom: 8px;
+  font-weight: 700;
+}
+
+.description {
+  color: #333;
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+/* MOBILE -------------------------------------------------------- */
+@media(max-width: 900px) {
+  .product-container {
+    flex-direction: column;
+  }
+  .left-panel, .right-panel {
+    width: 100%;
+  }
+}

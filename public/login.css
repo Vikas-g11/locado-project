@@ -1,0 +1,113 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap');
+
+/* Background gradient — lighter, richer */
+body {
+  margin: 0;
+  height: 100vh;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #8ec5fc, #e0c3fc); /* soft blue to violet */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.5s ease-in-out;
+}
+
+/* Login card */
+.auth-container {
+  background-color: #ffffff;
+  width: 360px;
+  padding: 40px;
+  border-radius: 15px;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
+  text-align: center;
+  animation: fadeIn 0.6s ease-in-out;
+}
+
+/* Title with gradient hover */
+.auth-container h2 {
+  font-size: 26px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #333;
+  transition: all 0.4s ease;
+  cursor: default;
+}
+
+.auth-container h2:hover {
+  background: linear-gradient(90deg, #007bff, #ff66b2, #00c6ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0px 0px 10px rgba(0, 123, 255, 0.3);
+}
+
+/* Input fields */
+.auth-container input {
+  width: 100%;
+  padding: 12px 14px;
+  margin: 10px 0;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  transition: border-color 0.3s;
+}
+
+.auth-container input:focus {
+  border-color: #7b2ff7;
+  outline: none;
+}
+
+/* Button */
+.auth-container button {
+  width: 100%;
+  background: linear-gradient(90deg, #007bff, #00bfff);
+  color: white;
+  border: none;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 8px;
+  font-size: 17px;
+  cursor: pointer;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.auth-container button:hover {
+  background: linear-gradient(90deg, #00bfff, #007bff);
+  transform: scale(1.03);
+  box-shadow: 0 5px 20px rgba(0, 123, 255, 0.3);
+}
+
+/* Links */
+.auth-container p {
+  margin-top: 18px;
+  color: #333;
+  font-size: 14px;
+}
+
+.auth-container a {
+  color: #007bff;
+  text-decoration: none;
+}
+
+.auth-container a:hover {
+  text-decoration: underline;
+}
+
+/* Forgot password */
+.auth-container .forgot {
+  display: block;
+  margin-top: 10px;
+  color: #007bff;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.auth-container .forgot:hover {
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}

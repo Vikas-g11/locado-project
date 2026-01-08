@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Product | LOCADO</title>
+
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="product.css"/>
+</head>
+<body>
+
+<header class="nav-wrap">
+  <div class="nav-left">
+    <button class="back-btn" onclick="history.back()">← Back</button>
+    <a class="brand" href="/">
+      <img src="logo.png" class="brand-logo" alt="LOCADO"/>
+      <div class="brand-text">
+        <span class="brand-title">LOCADO</span>
+        <small class="brand-sub">Local Stores, Smarter Shopping</small>
+      </div>
+    </a>
+  </div>
+</header>
+
+<main class="product-container">
+
+  <!-- LEFT PANEL -->
+  <section class="left-panel">
+
+    <!-- Floating Wishlist -->
+    <button class="wishlist-btn">♥</button>
+
+    <div id="thumbs" class="thumbs"></div>
+
+    <div class="main-image-wrapper">
+      <div class="main-image-card">
+        <img id="productImage" class="main-image" src="" alt="Product Image"/>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- RIGHT PANEL -->
+  <section class="right-panel glass-card">
+
+    <!-- TITLE -->
+    <h1 id="productName" class="prod-title">Product Name</h1>
+
+    <!-- RATING -->
+    <div class="rating-row">
+      ⭐⭐⭐⭐⭐ <span id="reviewCount">(24 reviews)</span>
+    </div>
+
+    <!-- DESIGN -->
+    <p id="productDesign" class="prod-design"></p>
+
+    <!-- PRICE BOX -->
+    <div class="price-box">
+      <p class="final-price">₹ <span id="productPrice">0</span></p>
+      <p class="mrp">M.R.P: <span id="mrpValue">₹0</span></p>
+      <p class="save">You Save: <span id="saveAmount">₹0</span></p>
+
+      <!-- Green Badge -->
+      <span class="save-tag">SAVE</span>
+    </div>
+
+    <!-- COLOR + SIZE -->
+    <div class="cs-row">
+      <div class="color-block">
+        <span class="cs-label">Color:</span>
+        <span id="colorDot" class="color-dot"></span>
+        <span id="productColor" class="cs-text">—</span>
+      </div>
+
+      <div class="size-block">
+        <span class="cs-label">Sizes:</span>
+        <div id="sizeButtons" class="size-box"></div>
+      </div>
+    </div>
+
+    <!-- SPECIFICATION -->
+    <div class="spec-box">
+      <p><b>Fabric:</b> <span id="productFabric">Not specified</span></p>
+      <p><b>Available Sizes:</b> <span id="productSizes">—</span></p>
+    </div>
+
+    <!-- STORE INFO BOX -->
+    <div id="storeInfoBox" class="store-info-box hidden">
+      <h3>🏬 Store Info</h3>
+      <p id="sellerName" class="store-name"></p>
+      <p id="sellerAddress" class="store-address"></p>
+      <p id="sellerContact" class="store-contact"></p>
+
+      <button id="viewStoreBtn" class="btn-store">View Store</button>
+      <button class="btn-direct gradient-btn">📍 Get Directions</button>
+    </div>
+
+    <!-- ACTION BUTTONS -->
+    <div class="action-row">
+      <button id="addCartBtn" class="btn-primary">Add to Cart</button>
+      <button id="checkAvailBtn" class="btn-secondary">Check Availability</button>
+    </div>
+
+    <!-- DESCRIPTION -->
+    <h3 class="sub-heading">Description</h3>
+    <p id="productDescription" class="description">No description available.</p>
+
+  </section>
+</main>
+
+<script src="product.js"></script>
+</body>
+</html>

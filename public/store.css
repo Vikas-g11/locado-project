@@ -1,0 +1,126 @@
+/* ===== BASIC LAYOUT FOR STORE PAGE ===== */
+.store-container {
+  max-width: 1200px;
+  margin: 30px auto;
+  padding: 0 20px 40px;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial;
+}
+
+/* Store header */
+.store-title {
+  font-size: 32px;
+  font-weight: 800;
+  margin-bottom: 6px;
+}
+
+.store-address {
+  font-size: 16px;
+  color: #555;
+  margin-bottom: 2px;
+}
+
+.store-contact {
+  font-size: 15px;
+  color: #222;
+  margin-bottom: 18px;
+}
+
+/* Section title */
+.section-title {
+  font-size: 22px;
+  font-weight: 700;
+  margin: 10px 0 14px;
+}
+
+/* ===== PRODUCT GRID (Amazon-ish) ===== */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 22px;
+}
+
+/* ===== SINGLE PRODUCT CARD ===== */
+.product-card {
+  background: #ffffff;
+  border: 2px solid #ff9a59;     /* visible border always */
+  border-radius: 14px;
+  padding: 12px;
+  cursor: pointer;
+  transition: 0.2s ease;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.08);
+}
+
+/* Hover effect */
+.product-card:hover {
+  background: #fff3ec;
+  border-color: #ff7a2a;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 28px rgba(0,0,0,0.12);
+}
+
+/* ===== FIXED IMAGE BOX FOR UNIFORM SIZE ===== */
+.img-box {
+  width: 100%;
+  aspect-ratio: 3 / 4;           /* same ratio for every product */
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f5f5f5;
+}
+
+/* VERY IMPORTANT: override any global img rules */
+.img-box img {
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  object-fit: cover !important;  /* crop tall/wide images */
+  display: block;
+}
+
+/* ===== TEXT ===== */
+.product-title {
+  font-size: 16px;
+  font-weight: 700;
+  margin: 10px 0 4px;
+  color: #111;
+}
+
+.product-meta {
+  font-size: 15px;
+  font-weight: 600;
+  color: #333;
+}
+
+/* ===== EMPTY MESSAGE ===== */
+.empty-msg {
+  margin-top: 20px;
+  text-align: center;
+  color: #777;
+}
+
+/* RESPONSIVE (just polishes spacing) */
+@media (max-width: 768px) {
+  .store-container {
+    padding: 0 14px 30px;
+  }
+}
+/* MOBILE FIRST = TALLER IMAGES */
+.img-box {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #f5f5f5;
+}
+
+.img-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* DESKTOP = WIDER IMAGES (Amazon style) */
+@media (min-width: 900px) {
+  .img-box {
+    aspect-ratio: 4 / 3;
+  }
+}
