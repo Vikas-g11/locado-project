@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Wishlist | LOCADO</title>
+
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/wishlist.css" />
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="nav-wrap">
+    <div class="nav-left">
+      <a class="brand" href="/">
+        <img src="logo.png" class="brand-logo" />
+        <div class="brand-text">
+          <span class="brand-title">LOCADO</span>
+          <small class="brand-sub">Local Stores, Smarter Shopping</small>
+        </div>
+      </a>
+    </div>
+  </header>
+
+  <main class="wishlist-container">
+
+    <div class="wishlist-header">
+      <h1>My Wishlist</h1>
+      <p id="wishlistCountText"></p>
+    </div>
+
+    <div id="wishlistItems"></div>
+
+    <!-- Recently Viewed -->
+    <section class="recent-section">
+      <h2>Recently Viewed</h2>
+      <div id="recentContainer" class="recent-grid"></div>
+    </section>
+
+    <!-- Explore CTA -->
+    <section class="explore-section">
+      <h2>Discover More Nearby</h2>
+      <p>Explore curated collections from trusted local stores.</p>
+      <button onclick="window.location.href='/'" class="explore-btn">
+        Browse Stores
+      </button>
+    </section>
+
+  </main>
+
+  <script src="/wishlist.js"></script>
+</body>
+</html>

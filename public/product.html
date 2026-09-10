@@ -1,114 +1,628 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Product | LOCADO</title>
+  <meta charset="UTF-8" />
 
-  <link rel="stylesheet" href="style.css"/>
-  <link rel="stylesheet" href="product.css"/>
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  />
+
+  <meta
+    name="theme-color"
+    content="#f7f3ed"
+  />
+
+  <title>ASHVIDHA — Product</title>
+
+  <link rel="stylesheet" href="/style.css" />
+  <link rel="stylesheet" href="/product.css" />
 </head>
-<body>
 
-<header class="nav-wrap">
-  <div class="nav-left">
-    <button class="back-btn" onclick="history.back()">← Back</button>
-    <a class="brand" href="/">
-      <img src="logo.png" class="brand-logo" alt="LOCADO"/>
-      <div class="brand-text">
-        <span class="brand-title">LOCADO</span>
-        <small class="brand-sub">Local Stores, Smarter Shopping</small>
+<body class="ashvidha-product-page">
+
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+
+  <header class="product-nav">
+
+    <div class="product-nav-inner">
+
+      <a
+        href="/"
+        class="product-back"
+        aria-label="Back to ASHVIDHA"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+
+        <span>Back</span>
+      </a>
+
+
+      <a
+        href="/"
+        class="product-brand"
+        aria-label="ASHVIDHA home"
+      >
+
+        <img
+          src="/logo.png"
+          alt="ASHVIDHA"
+        />
+
+        <span class="product-brand-copy">
+
+          <strong>ASHVIDHA</strong>
+
+          <small>
+            Local Stores, Smarter Shopping
+          </small>
+
+        </span>
+
+      </a>
+
+
+      <div class="product-nav-actions">
+
+        <button
+          id="navSearchBtn"
+          class="nav-icon-btn"
+          type="button"
+          aria-label="Search"
+          title="Search"
+        >
+
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+          >
+            <circle
+              cx="10.8"
+              cy="10.8"
+              r="6.5"
+            ></circle>
+
+            <path
+              d="M16 16l4.5 4.5"
+            ></path>
+          </svg>
+
+        </button>
+
       </div>
-    </a>
+
+    </div>
+
+  </header>
+
+
+  <!-- =====================================================
+       MAIN
+       ===================================================== -->
+
+  <main class="product-page-shell">
+
+
+    <!-- LOADING -->
+
+    <div
+      id="productLoading"
+      class="product-state"
+    >
+
+      <div
+        class="state-spinner"
+        aria-hidden="true"
+      ></div>
+
+      <p>Loading product…</p>
+
+    </div>
+
+
+    <!-- ERROR -->
+
+    <div
+      id="productError"
+      class="product-state product-state-error hidden"
+    >
+
+      <span class="state-kicker">
+        ASHVIDHA
+      </span>
+
+      <h1>
+        Product unavailable
+      </h1>
+
+      <p id="productErrorText">
+        We couldn't load this product.
+      </p>
+
+      <a
+        href="/"
+        class="text-link"
+      >
+        Return to ASHVIDHA →
+      </a>
+
+    </div>
+
+
+    <!-- PRODUCT CONTENT -->
+
+    <section
+      id="productContent"
+      class="product-content hidden"
+    >
+
+
+      <!-- =================================================
+           PRODUCT TOP AREA
+           ================================================= -->
+
+      <div class="product-main-grid">
+
+
+        <!-- =================================================
+             LEFT: IMAGE
+             ================================================= -->
+
+        <section
+          class="product-gallery"
+          aria-label="Product images"
+        >
+
+          <div class="gallery-label">
+            PRODUCT
+          </div>
+
+
+          <div class="product-image-frame">
+
+            <div class="image-stage">
+
+              <img
+                id="productImage"
+                class="product-image"
+                src=""
+                alt="Product"
+                decoding="async"
+                fetchpriority="high"
+              />
+
+            </div>
+
+
+            <div
+              id="imageCounter"
+              class="image-counter"
+            ></div>
+
+          </div>
+
+
+          <div
+            id="thumbs"
+            class="product-thumbs"
+            aria-label="Product thumbnails"
+          ></div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             RIGHT: PRODUCT INFORMATION
+             ================================================= -->
+
+        <section class="product-details">
+
+
+          <span class="product-kicker">
+            LOCAL PRODUCT
+          </span>
+
+
+          <h1
+            id="productName"
+            class="product-title"
+          >
+            Product
+          </h1>
+
+
+          <p
+            id="productDesign"
+            class="product-design hidden"
+          ></p>
+
+
+          <!-- PRICE -->
+
+          <div class="price-area">
+
+            <span
+              id="productPrice"
+              class="product-price"
+            >
+              ₹—
+            </span>
+
+            <span
+              id="productMrp"
+              class="product-mrp hidden"
+            ></span>
+
+          </div>
+
+
+          <p class="availability-note">
+
+            <span
+              class="availability-dot"
+              aria-hidden="true"
+            ></span>
+
+            Check availability with the local store
+
+          </p>
+
+
+          <!-- COLOR -->
+
+          <div
+            id="colorBlock"
+            class="option-section"
+          >
+
+            <div class="option-heading">
+
+              <span>
+                Color
+              </span>
+
+              <strong id="productColor">
+                Not specified
+              </strong>
+
+            </div>
+
+
+            <div class="color-value">
+
+              <span
+                id="colorDot"
+                class="color-dot"
+                aria-hidden="true"
+              ></span>
+
+              <span id="colorLabel">
+                Not specified
+              </span>
+
+            </div>
+
+          </div>
+
+
+          <!-- SIZE -->
+
+          <div
+            id="sizeBlock"
+            class="option-section"
+          >
+
+            <div class="option-heading">
+
+              <span>
+                Size
+              </span>
+
+              <span
+                id="selectedSizeLabel"
+                class="option-muted"
+              >
+                Select a size
+              </span>
+
+            </div>
+
+
+            <div
+              id="sizeButtons"
+              class="size-buttons"
+            ></div>
+
+          </div>
+
+
+          <!-- =================================================
+               STORE
+               ================================================= -->
+
+          <section
+            id="storeInfoBox"
+            class="store-info-card hidden"
+            aria-label="Local store"
+          >
+
+            <div class="store-info-heading">
+
+              <div>
+
+                <span class="store-kicker">
+                  AVAILABLE AT
+                </span>
+
+                <h2 id="sellerName">
+                  Local Store
+                </h2>
+
+              </div>
+
+              <span class="store-badge">
+                LOCAL
+              </span>
+
+            </div>
+
+
+            <p
+              id="sellerAddress"
+              class="store-address"
+            >
+              Location not available
+            </p>
+
+
+            <p
+              id="sellerContact"
+              class="store-contact"
+            ></p>
+
+
+            <div class="store-actions">
+
+              <button
+                id="viewStoreBtn"
+                class="store-action secondary"
+                type="button"
+              >
+                Visit Store
+              </button>
+
+              <button
+                id="directionsBtn"
+                class="store-action secondary"
+                type="button"
+              >
+                Directions
+              </button>
+
+            </div>
+
+          </section>
+
+
+          <!-- ACTIONS -->
+
+          <div class="product-actions">
+
+            <button
+              id="checkAvailBtn"
+              class="primary-action"
+              type="button"
+            >
+              Check Availability
+            </button>
+
+
+            <button
+              id="addWishlistBtn"
+              class="secondary-action"
+              type="button"
+            >
+
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path
+                  d="M20.8 8.7c0 5.5-8.8 10.5-8.8 10.5S3.2 14.2 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"
+                ></path>
+              </svg>
+
+              Add to Wishlist
+
+            </button>
+
+          </div>
+
+
+        </section>
+
+      </div>
+
+
+
+      <!-- =================================================
+           PRODUCT DETAILS
+           ================================================= -->
+
+      <section
+        class="product-information-section"
+      >
+
+        <div class="information-heading">
+
+          <span class="section-kicker">
+            PRODUCT INFORMATION
+          </span>
+
+          <h2>
+            Details
+          </h2>
+
+        </div>
+
+
+        <div class="information-grid">
+
+
+          <div class="information-card">
+
+            <span>
+              Fabric
+            </span>
+
+            <strong id="productFabric">
+              Not specified
+            </strong>
+
+          </div>
+
+
+          <div class="information-card">
+
+            <span>
+              Available sizes
+            </span>
+
+            <strong id="productSizes">
+              Not specified
+            </strong>
+
+          </div>
+
+
+          <div
+            id="descriptionCard"
+            class="information-card description-card"
+          >
+
+            <span>
+              Description
+            </span>
+
+            <p id="productDescription">
+              No description available.
+            </p>
+
+          </div>
+
+
+        </div>
+
+      </section>
+
+
+
+      <!-- =================================================
+           SIMILAR PRODUCTS
+           ================================================= -->
+
+      <section class="similar-section">
+
+        <div class="similar-heading">
+
+          <div>
+
+            <span class="section-kicker">
+              MORE TO EXPLORE
+            </span>
+
+            <h2>
+              Similar Products
+            </h2>
+
+          </div>
+
+          <p>
+            Similar styles from local stores.
+          </p>
+
+        </div>
+
+
+        <div
+          id="similarProducts"
+          class="similar-grid"
+        >
+
+          <div class="similar-empty">
+            Loading recommendations…
+          </div>
+
+        </div>
+
+      </section>
+
+
+    </section>
+
+  </main>
+
+
+
+  <!-- =====================================================
+       SEARCH OVERLAY
+       ===================================================== -->
+
+  <div
+    id="searchOverlay"
+    class="search-overlay hidden"
+    aria-hidden="true"
+  >
+
+    <div class="search-overlay-card">
+
+      <button
+        id="closeSearchBtn"
+        class="search-close"
+        type="button"
+        aria-label="Close search"
+      >
+        ×
+      </button>
+
+      <span class="search-kicker">
+        ASHVIDHA SEARCH
+      </span>
+
+      <h2>
+        Find something nearby.
+      </h2>
+
+      <form id="productSearchForm">
+
+        <input
+          id="productSearchInput"
+          type="search"
+          placeholder="Search clothes, stores…"
+          autocomplete="off"
+        />
+
+        <button type="submit">
+          Search
+        </button>
+
+      </form>
+
+    </div>
+
   </div>
-</header>
 
-<main class="product-container">
 
-  <!-- LEFT PANEL -->
-  <section class="left-panel">
 
-    <!-- Floating Wishlist -->
-    <button class="wishlist-btn">♥</button>
+  <script src="/product.js"></script>
 
-    <div id="thumbs" class="thumbs"></div>
-
-    <div class="main-image-wrapper">
-      <div class="main-image-card">
-        <img id="productImage" class="main-image" src="" alt="Product Image"/>
-      </div>
-    </div>
-
-  </section>
-
-  <!-- RIGHT PANEL -->
-  <section class="right-panel glass-card">
-
-    <!-- TITLE -->
-    <h1 id="productName" class="prod-title">Product Name</h1>
-
-    <!-- RATING -->
-    <div class="rating-row">
-      ⭐⭐⭐⭐⭐ <span id="reviewCount">(24 reviews)</span>
-    </div>
-
-    <!-- DESIGN -->
-    <p id="productDesign" class="prod-design"></p>
-
-    <!-- PRICE BOX -->
-    <div class="price-box">
-      <p class="final-price">₹ <span id="productPrice">0</span></p>
-      <p class="mrp">M.R.P: <span id="mrpValue">₹0</span></p>
-      <p class="save">You Save: <span id="saveAmount">₹0</span></p>
-
-      <!-- Green Badge -->
-      <span class="save-tag">SAVE</span>
-    </div>
-
-    <!-- COLOR + SIZE -->
-    <div class="cs-row">
-      <div class="color-block">
-        <span class="cs-label">Color:</span>
-        <span id="colorDot" class="color-dot"></span>
-        <span id="productColor" class="cs-text">—</span>
-      </div>
-
-      <div class="size-block">
-        <span class="cs-label">Sizes:</span>
-        <div id="sizeButtons" class="size-box"></div>
-      </div>
-    </div>
-
-    <!-- SPECIFICATION -->
-    <div class="spec-box">
-      <p><b>Fabric:</b> <span id="productFabric">Not specified</span></p>
-      <p><b>Available Sizes:</b> <span id="productSizes">—</span></p>
-    </div>
-
-    <!-- STORE INFO BOX -->
-    <div id="storeInfoBox" class="store-info-box hidden">
-      <h3>🏬 Store Info</h3>
-      <p id="sellerName" class="store-name"></p>
-      <p id="sellerAddress" class="store-address"></p>
-      <p id="sellerContact" class="store-contact"></p>
-
-      <button id="viewStoreBtn" class="btn-store">View Store</button>
-      <button class="btn-direct gradient-btn">📍 Get Directions</button>
-    </div>
-
-    <!-- ACTION BUTTONS -->
-    <div class="action-row">
-      <button id="addCartBtn" class="btn-primary">Add to Cart</button>
-      <button id="checkAvailBtn" class="btn-secondary">Check Availability</button>
-    </div>
-
-    <!-- DESCRIPTION -->
-    <h3 class="sub-heading">Description</h3>
-    <p id="productDescription" class="description">No description available.</p>
-
-  </section>
-</main>
-
-<script src="product.js"></script>
 </body>
 </html>

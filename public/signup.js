@@ -6,15 +6,16 @@ document.addEventListener("DOMContentLoaded", () => {
   form.addEventListener("submit", async (e) => {
     e.preventDefault();
 
-    const name = document.getElementById("signupName").value.trim();
-    const email = document.getElementById("signupEmail").value.trim();
-    const pass = document.getElementById("signupPassword").value.trim();
-    const confirm = document.getElementById("signupConfirm").value.trim();
-    const msg = document.getElementById("signupMsg");
-    if (msg) msg.textContent = "";
+    const name = signupName.value.trim();
+    const email = signupEmail.value.trim();
+    const pass = signupPassword.value.trim();
+    const confirm = signupConfirm.value.trim();
+    const msg = signupMsg;
+
+    msg.textContent = "";
 
     if (pass !== confirm) {
-      if (msg) msg.textContent = "Passwords do not match.";
+      msg.textContent = "Passwords do not match";
       return;
     }
 
@@ -24,34 +25,32 @@ document.addEventListener("DOMContentLoaded", () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, email, password: pass, role: "customer" })
       });
-      const data = await res.json();
 
+      const data = await res.json();
       if (!res.ok || !data.ok) {
-        if (msg) msg.textContent = data.message || "Signup failed";
+        msg.textContent = data.message || "Signup failed";
         return;
       }
 
-      // Auto-login: call /api/login to set cookie on the server
+      // auto login
       const loginRes = await fetch("/api/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ email, password: pass })
       });
+
       const loginData = await loginRes.json();
       if (!loginRes.ok || !loginData.ok) {
-        if (msg) msg.textContent = "Signed up but auto-login failed. Please login manually.";
-        // still redirect to login page
         window.location.href = "/login.html";
         return;
       }
 
-      // Save client-side and redirect
       localStorage.setItem("userId", loginData.userId);
-      if (loginData.role) localStorage.setItem("role", loginData.role);
+      localStorage.setItem("role", loginData.role || "customer");
+
       window.location.href = "/";
-    } catch (err) {
-      console.error("signup error", err);
-      if (msg) msg.textContent = "Network error. Try again.";
+    } catch {
+      msg.textContent = "Network error";
     }
   });
 });

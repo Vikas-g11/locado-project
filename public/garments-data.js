@@ -98,11 +98,7 @@ window.GARMENTS = {
     "Bracelet"
   ],
 
-  women: [],   // Will be filled in next message
-  kids: [],    // Will be filled in next message
-  baby: []     // Will be filled in next message
-};
-women: [
+  women: [
   // Sarees – All Variants
   "Saree",
   "Banarasi Saree",
@@ -745,3 +741,4 @@ baby: [
   "Crawling Shoes",
   "Soft Slip-Ons"
 ],
+};

@@ -1,54 +1,430 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Store – LOCADO</title>
+  <meta charset="utf-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
 
-  <!-- GLOBAL STYLES -->
-  <link rel="stylesheet" href="style.css" />
+  <title>Store - LOCADO</title>
 
-  <!-- NEW STORE PAGE STYLES -->
-  <link rel="stylesheet" href="store.css" />
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="store.css">
 </head>
 
 <body>
 
-  <!-- NAVBAR (same look as home) -->
-  <header class="nav-wrap">
-    <div class="nav-left">
-      <a href="/" class="brand">
-        <img src="logo.png" class="brand-logo" alt="LOCADO" />
-        <span class="brand-title">LOCADO</span>
+  <!-- =====================================================
+       TOP HEADER
+       ===================================================== -->
+
+  <header class="store-header">
+
+    <div class="store-header-inner">
+
+      <!-- Back -->
+      <a
+        href="/"
+        class="header-icon back-btn"
+        aria-label="Go back"
+        title="Back"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M19 12H5"></path>
+          <path d="M11 18L5 12L11 6"></path>
+        </svg>
       </a>
+
+
+      <!-- Breadcrumb -->
+      <nav
+        class="breadcrumb"
+        aria-label="Breadcrumb"
+      >
+        <a href="/">Home</a>
+
+        <span class="breadcrumb-arrow" aria-hidden="true">
+          ›
+        </span>
+
+        <span id="breadcrumbStoreName">
+          Store
+        </span>
+      </nav>
+
+
+      <!-- Search -->
+      <a
+        href="/search.html"
+        class="header-icon search-btn"
+        aria-label="Search"
+        title="Search"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle
+            cx="10.8"
+            cy="10.8"
+            r="6.8"
+          ></circle>
+
+          <path d="M16 16L21 21"></path>
+        </svg>
+      </a>
+
     </div>
+
   </header>
 
-  <!-- STORE PAGE WRAPPER -->
-  <main class="store-container">
 
-    <!-- STORE INFO -->
-    <section class="store-info">
-      <h1 id="storeName" class="store-title">Store Name</h1>
-      <p id="storeAddress" class="store-address">Address here</p>
-      <p id="storeContact" class="store-contact"></p>
-    </section>
 
-    <!-- PRODUCTS GRID -->
-    <section class="products-section">
-      <h2 class="section-title">Products</h2>
+  <!-- =====================================================
+       MAIN STORE PAGE
+       ===================================================== -->
 
-      <div id="productsGrid" class="products-grid">
-        <!-- cards inserted by JS -->
-      </div>
+  <main class="store-page">
 
-      <div id="emptyMsg" class="empty-msg" style="display:none;">
-        No products yet. This store hasn't added items.
-      </div>
-    </section>
+    <div class="store-layout">
+
+
+      <!-- =================================================
+           LEFT SIDEBAR
+           ================================================= -->
+
+      <aside class="store-sidebar">
+
+
+        <!-- STORE INFORMATION -->
+
+        <section class="store-intro">
+
+          <!-- Decorative background -->
+          <div
+            class="store-decoration"
+            aria-hidden="true"
+          >
+
+            <span class="soft-ring ring-one"></span>
+            <span class="soft-ring ring-two"></span>
+
+            <svg
+              class="decor-cloth cloth-shirt"
+              viewBox="0 0 100 100"
+            >
+              <path
+                d="M30 24
+                   L48 14
+                   L52 22
+                   L56 14
+                   L74 24
+                   L87 43
+                   L76 50
+                   L70 39
+                   L70 83
+                   L30 83
+                   L30 39
+                   L24 50
+                   L13 43
+                   Z"
+              ></path>
+            </svg>
+
+            <svg
+              class="decor-cloth cloth-pants"
+              viewBox="0 0 100 100"
+            >
+              <path
+                d="M31 17
+                   L69 17
+                   L64 47
+                   L60 84
+                   L43 84
+                   L39 47
+                   Z"
+              ></path>
+
+              <path d="M50 18V84"></path>
+            </svg>
+
+          </div>
+
+
+          <div class="store-intro-content">
+
+            <span class="store-kicker">
+              LOCAL STORE
+            </span>
+
+
+            <h1
+              id="storeName"
+              class="store-title"
+            >
+              Store Name
+            </h1>
+
+
+            <p
+              id="storeAddress"
+              class="store-address"
+            >
+              Address here
+            </p>
+
+
+            <p
+              id="storeContact"
+              class="store-contact"
+            ></p>
+
+
+            <div class="store-actions">
+
+              <a
+                id="directionsBtn"
+                class="store-action primary"
+                href="#"
+                target="_blank"
+                rel="noopener"
+              >
+                Get Directions
+              </a>
+
+
+              <a
+                id="callBtn"
+                class="store-action secondary"
+                href="#"
+              >
+                Call Store
+              </a>
+
+            </div>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             BROWSE
+             ================================================= -->
+
+        <section class="browse-card">
+
+          <div class="browse-heading">
+            Browse
+          </div>
+
+
+          <!-- FILTER -->
+
+          <div class="browse-control">
+
+            <button
+              id="filterToggle"
+              class="browse-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="filterPanel"
+            >
+
+              <span>
+                Filters
+              </span>
+
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M6 9L12 15L18 9"></path>
+              </svg>
+
+            </button>
+
+
+            <div
+              id="filterPanel"
+              class="dropdown-panel"
+              hidden
+            >
+
+              <button
+                class="filter-option active"
+                type="button"
+                data-filter="all"
+              >
+                All
+              </button>
+
+
+              <button
+                class="filter-option"
+                type="button"
+                data-filter="cotton"
+              >
+                Cotton
+              </button>
+
+
+              <button
+                class="filter-option"
+                type="button"
+                data-filter="silk"
+              >
+                Silk
+              </button>
+
+
+              <button
+                class="filter-option"
+                type="button"
+                data-filter="party"
+              >
+                Party Wear
+              </button>
+
+            </div>
+
+          </div>
+
+
+
+          <!-- SORT -->
+
+          <div class="browse-control">
+
+            <button
+              id="sortToggle"
+              class="browse-button"
+              type="button"
+              aria-expanded="false"
+              aria-controls="sortPanel"
+            >
+
+              <span>
+                <strong>Sort By</strong>
+                <small id="currentSort">
+                  Newest
+                </small>
+              </span>
+
+              <svg
+                viewBox="0 0 24 24"
+                aria-hidden="true"
+              >
+                <path d="M6 9L12 15L18 9"></path>
+              </svg>
+
+            </button>
+
+
+            <div
+              id="sortPanel"
+              class="dropdown-panel"
+              hidden
+            >
+
+              <button
+                class="sort-option active"
+                type="button"
+                data-sort="newest"
+              >
+                Newest
+              </button>
+
+
+              <button
+                class="sort-option"
+                type="button"
+                data-sort="low"
+              >
+                Price: Low to High
+              </button>
+
+
+              <button
+                class="sort-option"
+                type="button"
+                data-sort="high"
+              >
+                Price: High to Low
+              </button>
+
+            </div>
+
+          </div>
+
+        </section>
+
+      </aside>
+
+
+
+      <!-- =================================================
+           RIGHT PRODUCT AREA
+           ================================================= -->
+
+      <section class="store-products">
+
+
+        <!-- Products heading -->
+
+        <div class="products-heading">
+
+          <div>
+
+            <span class="collection-kicker">
+              STORE COLLECTION
+            </span>
+
+            <h2>
+              Products
+            </h2>
+
+          </div>
+
+
+          <span
+            id="productCount"
+            class="product-count"
+          >
+            0 products
+          </span>
+
+        </div>
+
+
+
+        <!-- Product grid -->
+
+        <div
+          id="productsGrid"
+          class="products-grid"
+        ></div>
+
+
+
+        <!-- Empty state -->
+
+        <div
+          id="emptyMsg"
+          class="empty-message"
+          hidden
+        >
+          No products found.
+        </div>
+
+      </section>
+
+    </div>
 
   </main>
 
+
+
   <script src="store-products.js"></script>
+
 </body>
 </html>

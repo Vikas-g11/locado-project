@@ -1,400 +1,939 @@
-/* =========================================
-   LOCADO Account Dashboard Theme
-   Brand colours + layout tokens
-   ========================================= */
+/* =========================================================
+   ASHVIDHA / LOCADO — ACCOUNT PAGE
+   Compact, clean and customer-friendly
+   ========================================================= */
 
 :root {
-  --locado-primary: #FF6A00;              /* Primary orange */
-  --locado-bg: #f7e6e6;                   /* Light background */
-  --locado-card-bg: #FFFFFF;              /* Card background */
-  --locado-border: #E4E6EB;               /* Subtle border */
-  --locado-text-main: #111111;            /* Main text */
-  --locado-text-secondary: #555555;       /* Secondary text */
-  --locado-shadow-color: rgba(0, 0, 0, 0.08); /* Soft shadow colour */
+  --account-bg: #f6f4ef;
+  --account-surface: #ffffff;
+  --account-border: #e4e1db;
 
-  --radius-lg: 18px;
-  --radius-md: 12px;
-  --radius-pill: 999px;
+  --account-navy: #172236;
+  --account-muted: #64748b;
 
-  --page-max-width: 1120px;
-  --page-padding-x: 20px;
-  --page-padding-y: 32px;
-  --gap-lg: 24px;
-  --gap-md: 16px;
-  --gap-sm: 10px;
+  --account-orange: #ed6b38;
+  --account-orange-dark: #d9582b;
+
+  --account-soft-orange: #fff1e9;
+
+  --account-radius: 14px;
+
+  --account-shadow:
+    0 5px 18px rgba(23, 34, 54, 0.055);
 }
 
-/* =========================================
-   Page base
-   ========================================= */
+
+/* =========================================================
+   BASE
+   ========================================================= */
 
 body {
-  background: var(--locado-bg);
-  color: #97b7ea;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: var(--account-bg);
+  color: var(--account-navy);
 }
 
-/* main wrapper for account page */
-.account-shell {
-  padding: var(--page-padding-y) var(--page-padding-x) 56px;
+
+/* =========================================================
+   NAVBAR
+   ========================================================= */
+
+.account-navbar {
+  background: #ffffff;
+  border-bottom: 1px solid var(--account-border);
 }
 
-.account-container {
-  max-width: var(--page-max-width);
-  margin: 0 auto;
-}
 
-/* Page title */
-.account-page-title {
-  font-size: 28px;
-  font-weight: 800;
-  margin: 4px 0 20px;
-  letter-spacing: 0.01em;
-  color: var(--locado-text-main);
-}
+.account-nav-container {
+  min-height: 64px;
 
-/* =========================================
-   Generic card
-   ========================================= */
-
-.card {
-  background: var(--locado-card-bg);
-  border-radius: var(--radius-lg);
-  border: 1px solid var(--locado-border);
-  padding: 20px 22px;
-  box-shadow: 0 14px 35px var(--locado-shadow-color);
-  transition: transform 0.16s ease, box-shadow 0.16s ease;
-}
-
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 22px 50px var(--locado-shadow-color);
-}
-
-/* Smaller padding when nested in grid */
-.account-section {
-  margin-bottom: var(--gap-lg);
-}
-
-/* =========================================
-   Header profile card
-   ========================================= */
-
-.account-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gap-lg);
-  margin-bottom: 28px;
-}
-
-/* left side: avatar + name + email + button */
-.header-left {
-  display: flex;
-  align-items: center;
-  gap: var(--gap-md);
-}
-
-/* circular subtle ring behind avatar */
-.avatar-ring {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  background: radial-gradient(circle at 30% 30%, rgba(255,106,0,0.25), transparent);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-/* actual avatar image */
-.profile-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  object-fit: cover;
-  border: 2px solid #ffffff;
-  box-shadow: 0 0 0 2px rgba(0,0,0,0.03);
-}
-
-/* name + email + button stack */
-.profile-main {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.profile-name {
-  font-size: 20px;
-  font-weight: 700;
-  margin: 0;
-}
-
-.profile-email {
-  font-size: 14px;
-}
-
-/* header stats on the right side */
-.header-stats {
   display: grid;
-  grid-auto-flow: column;
-  gap: var(--gap-md);
+
+  grid-template-columns: 1fr auto;
+
+  align-items: center;
+
+  gap: 12px;
+
+  padding: 8px 0;
 }
 
-.stat-pill {
-  min-width: 110px;
-  padding: 10px 14px;
-  border-radius: var(--radius-pill);
-  background: #FFF3E6;
-  border: 1px solid rgba(255,106,0,0.18);
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
+
+.account-nav-container .brand-logo {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
 }
 
-.stat-label {
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  color: var(--locado-text-secondary);
+
+.account-nav-container .brand-title {
+  color: var(--account-navy);
 }
 
-.stat-value {
-  font-size: 18px;
-  font-weight: 800;
-  margin-top: 2px;
-  color: var(--locado-text-main);
+
+.account-nav-container .brand-sub {
+  color: var(--account-muted);
 }
 
-/* =========================================
-   Columns layout
-   ========================================= */
 
-.account-columns {
+.profile-btn {
+  width: 40px;
+  height: 40px;
+
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-  gap: var(--gap-lg);
-}
+  place-items: center;
 
-.account-column {
-  display: flex;
-  flex-direction: column;
-}
+  border: 1px solid var(--account-orange);
 
-/* =========================================
-   Section headers + lists
-   ========================================= */
+  border-radius: 50%;
 
-.section-header {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--gap-md);
-  margin-bottom: 12px;
-}
+  background: var(--account-orange);
 
-.section-title-wrap {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-
-.section-icon {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  background: #FFF0E5;
-  font-size: 16px;
-}
-
-.section-title {
-  font-size: 17px;
-  font-weight: 700;
-  margin: 0;
-}
-
-.section-tag {
-  font-size: 11px;
-  padding: 4px 10px;
-  border-radius: var(--radius-pill);
-  background: #F1F3F7;
-  color: var(--locado-text-secondary);
-}
-
-/* list inside notifications */
-.section-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.section-list li + li {
-  margin-top: 8px;
-}
-
-/* =========================================
-   Forms & fields
-   ========================================= */
-
-.form-vertical {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-
-.field {
-  display: flex;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.field-label {
-  font-size: 13px;
-  font-weight: 600;
-  color: var(--locado-text-secondary);
-}
-
-/* unify input look */
-.form-vertical input {
-  border-radius: var(--radius-md);
-  border: 1px solid var(--locado-border);
-  padding: 10px 12px;
-  font-size: 14px;
-  outline: none;
-  background: #FFFFFF;
-}
-
-.form-vertical input:focus {
-  border-color: rgba(255,106,0,0.75);
-  box-shadow: 0 0 0 2px rgba(255,106,0,0.16);
-}
-
-/* =========================================
-   Buttons
-   ========================================= */
-
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  border-radius: var(--radius-md);
-  border: none;
-  font-size: 14px;
-  font-weight: 600;
-  cursor: pointer;
-  padding: 10px 16px;
-  transition: background 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease;
-}
-
-/* Primary orange button */
-.btn-primary {
-  background: var(--locado-primary);
   color: #ffffff;
-  box-shadow: 0 10px 22px rgba(255,106,0,0.25);
+
+  cursor: pointer;
+
+  transition:
+    transform 0.15s ease,
+    background 0.15s ease;
 }
 
-.btn-primary:hover {
-  background: #e45e00;
-  box-shadow: 0 14px 30px rgba(255,106,0,0.3);
+
+.profile-btn:hover {
+  background: var(--account-orange-dark);
   transform: translateY(-1px);
 }
 
-/* Light (white) button with subtle border */
-.btn-light {
-  background: #ffffff;
-  color: var(--locado-text-main);
-  border: 1px solid var(--locado-border);
+
+.profile-btn svg {
+  display: block;
 }
 
-.btn-light:hover {
-  background: #FFF5ED;
+
+/* =========================================================
+   PAGE
+   ========================================================= */
+
+.account-shell {
+  padding: 22px 16px 32px;
 }
 
-/* Outline button */
-.btn-outline {
-  background: transparent;
-  color: var(--locado-text-main);
-  border: 1px solid var(--locado-border);
+
+.account-container {
+  width: min(100%, 1120px);
+  margin: 0 auto;
 }
 
-.btn-outline:hover {
-  background: #FFF5ED;
-}
 
-/* Smaller version for header edit button */
-.btn-sm {
-  padding: 6px 12px;
-  font-size: 13px;
-}
+/* =========================================================
+   PAGE HEADING
+   ========================================================= */
 
-/* Utility: full width buttons */
-.full-width {
-  width: 100%;
-}
-
-/* =========================================
-   Text utilities
-   ========================================= */
-
-.muted-text,
-.muted {
-  font-size: 14px;
-  color: var(--locado-text-secondary);
-}
-
-/* =========================================
-   Support card tweaks
-   ========================================= */
-
-#supportCard p {
+.account-heading {
   margin-bottom: 14px;
 }
 
-/* =========================================
-   Responsive behaviour
-   ========================================= */
+
+.account-kicker {
+  display: block;
+
+  margin-bottom: 3px;
+
+  color: var(--account-orange);
+
+  font-size: 0.72rem;
+
+  font-weight: 800;
+
+  letter-spacing: 0.14em;
+
+  text-transform: uppercase;
+}
+
+
+.account-heading h1 {
+  margin: 0;
+
+  color: var(--account-navy);
+
+  font-size: clamp(1.65rem, 3vw, 2rem);
+
+  line-height: 1.1;
+
+  letter-spacing: -0.025em;
+}
+
+
+/* =========================================================
+   GENERIC CARD
+   ========================================================= */
+
+.card {
+  background: var(--account-surface);
+
+  border: 1px solid var(--account-border);
+
+  border-radius: var(--account-radius);
+
+  box-shadow: var(--account-shadow);
+}
+
+
+/* =========================================================
+   PROFILE CARD
+   ========================================================= */
+
+.account-profile {
+  min-height: 92px;
+
+  padding: 14px 16px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 16px;
+
+  margin-bottom: 14px;
+}
+
+
+.profile-info {
+  min-width: 0;
+
+  display: flex;
+
+  align-items: center;
+
+  gap: 12px;
+}
+
+
+.avatar-ring {
+  width: 58px;
+  height: 58px;
+
+  flex: 0 0 58px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  background: var(--account-soft-orange);
+
+  border: 1px solid #f7c9b2;
+}
+
+
+.profile-avatar {
+  width: 48px;
+  height: 48px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+
+  border: 2px solid #ffffff;
+
+  font-size: 20px !important;
+
+  font-weight: 700;
+}
+
+
+.profile-main {
+  min-width: 0;
+}
+
+
+.profile-main h2 {
+  margin: 0 0 2px;
+
+  color: var(--account-navy);
+
+  font-size: 1.25rem;
+
+  line-height: 1.15;
+
+  text-transform: none;
+}
+
+
+.muted-text {
+  margin: 0;
+
+  color: var(--account-muted);
+
+  font-size: 0.88rem;
+
+  line-height: 1.45;
+
+  overflow-wrap: anywhere;
+}
+
+
+/* =========================================================
+   WISHLIST SUMMARY
+   ========================================================= */
+
+.wishlist-summary {
+  min-width: 104px;
+
+  height: 38px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  padding: 0 12px;
+
+  border: 1px solid #f5c8b2;
+
+  border-radius: 999px;
+
+  background: var(--account-soft-orange);
+
+  color: #9d4328;
+
+  cursor: pointer;
+
+  font-size: 0.74rem;
+
+  font-weight: 700;
+
+  letter-spacing: 0.06em;
+
+  text-transform: uppercase;
+}
+
+
+.wishlist-summary strong {
+  color: var(--account-navy);
+
+  font-size: 0.95rem;
+
+  letter-spacing: 0;
+}
+
+
+/* =========================================================
+   QUICK CARDS
+   ========================================================= */
+
+.quick-grid {
+  display: grid;
+
+  grid-template-columns: 1.15fr 1fr;
+
+  gap: 14px;
+
+  margin-bottom: 14px;
+}
+
+
+.quick-card {
+  min-height: 142px;
+
+  padding: 15px;
+
+  display: flex;
+
+  gap: 12px;
+
+  align-items: flex-start;
+}
+
+
+.quick-icon {
+  width: 34px;
+  height: 34px;
+
+  flex: 0 0 34px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 9px;
+
+  background: var(--account-soft-orange);
+
+  border: 1px solid #f5c8b2;
+
+  color: var(--account-orange);
+}
+
+
+.quick-icon svg {
+  width: 17px;
+  height: 17px;
+}
+
+
+.quick-content {
+  min-width: 0;
+}
+
+
+.quick-content h2 {
+  margin: 1px 0 4px;
+
+  color: var(--account-navy);
+
+  font-size: 1.08rem;
+
+  line-height: 1.2;
+}
+
+
+.quick-content p {
+  margin: 0 0 11px;
+
+  color: var(--account-muted);
+
+  font-size: 0.88rem;
+
+  line-height: 1.45;
+}
+
+
+.clickable-card {
+  cursor: pointer;
+
+  transition:
+    border-color 0.15s ease,
+    transform 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+
+.clickable-card:hover {
+  border-color: #ddd4cc;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 8px 22px rgba(23, 34, 54, 0.08);
+}
+
+
+.clickable-card:focus-visible {
+  outline: 2px solid var(--account-orange);
+
+  outline-offset: 2px;
+}
+
+
+.text-action {
+  color: var(--account-orange);
+
+  font-size: 0.84rem;
+
+  font-weight: 700;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn {
+  min-height: 38px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  border-radius: 9px;
+
+  padding: 0 13px;
+
+  border: 1px solid transparent;
+
+  font-family: inherit;
+
+  font-size: 0.84rem;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.15s ease;
+}
+
+
+.btn-primary {
+  background: var(--account-orange);
+
+  color: #ffffff;
+
+  box-shadow: 0 4px 12px rgba(237, 107, 56, 0.16);
+}
+
+
+.btn-primary:hover {
+  background: var(--account-orange-dark);
+
+  transform: translateY(-1px);
+}
+
+
+/* =========================================================
+   LOWER GRID
+   ========================================================= */
+
+.account-lower-grid {
+  display: grid;
+
+  grid-template-columns: 1.35fr 0.85fr;
+
+  gap: 14px;
+}
+
+
+.account-section {
+  padding: 15px;
+}
+
+
+/* =========================================================
+   SECTION TITLE
+   ========================================================= */
+
+.section-title {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  margin-bottom: 13px;
+}
+
+
+.section-icon {
+  width: 32px;
+  height: 32px;
+
+  flex: 0 0 32px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 9px;
+
+  background: var(--account-soft-orange);
+
+  border: 1px solid #f5c8b2;
+
+  color: var(--account-orange);
+}
+
+
+.section-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+
+.section-title h2 {
+  margin: 0;
+
+  color: var(--account-navy);
+
+  font-size: 1rem;
+
+  line-height: 1.2;
+}
+
+
+.section-title p {
+  margin: 2px 0 0;
+
+  color: var(--account-muted);
+
+  font-size: 0.78rem;
+
+  line-height: 1.35;
+}
+
+
+/* =========================================================
+   PASSWORD FORM
+   ========================================================= */
+
+#pwdForm {
+  display: grid;
+
+  gap: 10px;
+}
+
+
+.password-grid {
+  display: grid;
+
+  grid-template-columns: repeat(3, 1fr);
+
+  gap: 8px;
+}
+
+
+#pwdForm input {
+  width: 100%;
+
+  height: 40px;
+
+  box-sizing: border-box;
+
+  padding: 0 11px;
+
+  border: 1px solid var(--account-border);
+
+  border-radius: 9px;
+
+  background: #ffffff;
+
+  color: var(--account-navy);
+
+  font-family: inherit;
+
+  font-size: 0.84rem;
+
+  outline: none;
+}
+
+
+#pwdForm input::placeholder {
+  color: #8a94a3;
+}
+
+
+#pwdForm input:focus {
+  border-color: var(--account-orange);
+
+  box-shadow:
+    0 0 0 3px rgba(237, 107, 56, 0.11);
+}
+
+
+.password-footer {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 12px;
+}
+
+
+.form-message {
+  min-height: 18px;
+
+  margin: 0;
+
+  font-size: 0.78rem;
+
+  color: var(--account-muted);
+}
+
+
+#updatePasswordBtn {
+  flex: 0 0 auto;
+}
+
+
+/* =========================================================
+   NOTIFICATIONS
+   ========================================================= */
+
+.notification-card {
+  min-height: 120px;
+}
+
+
+.notification-empty {
+  display: flex;
+
+  align-items: center;
+
+  gap: 8px;
+
+  padding: 9px 10px;
+
+  border-radius: 9px;
+
+  background: #fafaf9;
+
+  border: 1px solid #eeece8;
+
+  color: var(--account-muted);
+
+  font-size: 0.82rem;
+}
+
+
+.notification-dot {
+  width: 6px;
+  height: 6px;
+
+  flex: 0 0 6px;
+
+  border-radius: 50%;
+
+  background: #a8b0ba;
+}
+
+
+/* =========================================================
+   TABLET
+   ========================================================= */
 
 @media (max-width: 900px) {
-  .account-header {
+
+  .quick-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .account-lower-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .password-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .password-footer {
+    align-items: stretch;
+
     flex-direction: column;
+  }
+
+  #updatePasswordBtn {
+    width: 100%;
+  }
+
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 640px) {
+
+  .account-shell {
+    padding: 16px 10px 24px;
+  }
+
+
+  .account-nav-container {
+    min-height: 58px;
+  }
+
+
+  .account-nav-container .brand-logo {
+    width: 36px;
+    height: 36px;
+  }
+
+
+  .account-nav-container .brand-text {
+    display: none;
+  }
+
+
+  .account-heading {
+    margin-bottom: 11px;
+  }
+
+
+  .account-kicker {
+    font-size: 0.66rem;
+  }
+
+
+  .account-heading h1 {
+    font-size: 1.55rem;
+  }
+
+
+  .account-profile {
+    padding: 12px;
+
+    min-height: 78px;
+
+    margin-bottom: 10px;
+  }
+
+
+  .avatar-ring {
+    width: 50px;
+    height: 50px;
+
+    flex-basis: 50px;
+  }
+
+
+  .profile-avatar {
+    width: 42px;
+    height: 42px;
+
+    font-size: 17px !important;
+  }
+
+
+  .profile-main h2 {
+    font-size: 1.05rem;
+  }
+
+
+  .profile-main .muted-text {
+    font-size: 0.76rem;
+  }
+
+
+  .wishlist-summary {
+    min-width: 82px;
+
+    height: 34px;
+
+    padding: 0 9px;
+
+    font-size: 0.65rem;
+  }
+
+
+  .wishlist-summary strong {
+    font-size: 0.84rem;
+  }
+
+
+  .quick-grid {
+    grid-template-columns: 1fr;
+
+    gap: 10px;
+
+    margin-bottom: 10px;
+  }
+
+
+  .quick-card {
+    min-height: 0;
+
+    padding: 13px;
+  }
+
+
+  .quick-content h2 {
+    font-size: 1rem;
+  }
+
+
+  .quick-content p {
+    font-size: 0.82rem;
+
+    margin-bottom: 9px;
+  }
+
+
+  .account-lower-grid {
+    gap: 10px;
+  }
+
+
+  .account-section {
+    padding: 13px;
+  }
+
+
+  .section-title {
+    margin-bottom: 10px;
+
+    gap: 8px;
+  }
+
+
+  .section-icon {
+    width: 30px;
+    height: 30px;
+
+    flex-basis: 30px;
+  }
+
+
+  .section-title h2 {
+    font-size: 0.94rem;
+  }
+
+
+  .section-title p {
+    font-size: 0.72rem;
+  }
+
+
+  #pwdForm {
+    gap: 8px;
+  }
+
+
+  #pwdForm input {
+    height: 40px;
+
+    font-size: 0.82rem;
+  }
+
+
+  .notification-card {
+    min-height: 0;
+  }
+
+}
+
+
+/* =========================================================
+   VERY SMALL PHONES
+   ========================================================= */
+
+@media (max-width: 380px) {
+
+  .account-profile {
     align-items: flex-start;
   }
 
-  .header-stats {
-    width: 100%;
-    grid-auto-flow: row;
-    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+
+  .wishlist-summary {
+    min-width: 72px;
   }
 
-  .account-columns {
-    grid-template-columns: 1fr;
-  }
-}
 
-@media (max-width: 600px) {
-  .account-shell {
-    padding: 20px 14px 40px;
+  .profile-info {
+    gap: 8px;
   }
 
-  .account-page-title {
-    font-size: 24px;
-  }
-
-  .card {
-    border-radius: 14px;
-    padding: 16px 14px;
-  }
 
   .avatar-ring {
-    width: 72px;
-    height: 72px;
+    width: 46px;
+    height: 46px;
+
+    flex-basis: 46px;
   }
 
+
   .profile-avatar {
-    width: 56px;
-    height: 56px;
+    width: 38px;
+    height: 38px;
   }
+
 }

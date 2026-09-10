@@ -2,255 +2,535 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  />
+
   <title>My Account — LOCADO</title>
 
-  <!-- Global site styles -->
   <link rel="stylesheet" href="/style.css" />
-  <!-- New account page styles -->
   <link rel="stylesheet" href="/account.css" />
 </head>
+
 <body>
 
-  <!-- NAVBAR: keep your existing nav for consistency -->
-  <header class="nav-wrap">
-    <div class="nav-left">
-      <button class="hamburger" id="menuBtn" aria-label="menu">☰</button>
-      <a class="brand" href="/">
-        <img src="logo.png" alt="Locado logo" class="brand-logo" />
-        <div class="brand-text">
-          <span class="brand-title">LOCADO</span>
-          <small class="brand-sub">Local Stores, Smarter Shopping</small>
-        </div>
-      </a>
-    </div>
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
 
-    <div class="nav-center">
-      <form id="searchForm" class="search-form" action="javascript:void(0)" onsubmit="return false;">
-        <input
-          id="searchInput"
-          class="search-input"
-          type="search"
-          placeholder="Search stores, products, categories..."
-        />
-        <button id="searchBtn" class="search-btn" title="Search">🔍</button>
-      </form>
-    </div>
+  <header class="nav-wrap account-navbar">
+    <div class="nav-container account-nav-container">
 
-    <div class="nav-right">
-      <button id="setupBtn" class="btn-primary">Setup Store</button>
+      <div class="nav-left">
+        <a class="brand" href="/" aria-label="LOCADO home">
 
-      <div class="profile-wrapper small">
-        <button id="accountIconBtn" class="profile-btn" title="Account">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <circle cx="12" cy="7" r="4" stroke="#fff" stroke-width="1.6" />
-            <path d="M4 20c0-4 3-7 8-7s8 3 8 7"
-                  stroke="#fff"
-                  stroke-width="1.6"
-                  stroke-linecap="round" />
-          </svg>
-        </button>
+          <img
+            src="/logo.png"
+            class="brand-logo"
+            alt="LOCADO"
+          />
+
+          <div class="brand-text">
+            <span class="brand-title">LOCADO</span>
+            <small class="brand-sub">
+              Local Stores, Smarter Shopping
+            </small>
+          </div>
+
+        </a>
       </div>
+
+
+      <div class="nav-right">
+
+        <button
+          id="accountIconBtn"
+          class="profile-btn"
+          type="button"
+          aria-label="My Account"
+        >
+
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle
+              cx="12"
+              cy="7"
+              r="4"
+              stroke="currentColor"
+              stroke-width="1.8"
+            />
+
+            <path
+              d="M4 20c0-4 3-7 8-7s8 3 8 7"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+            />
+          </svg>
+
+        </button>
+
+      </div>
+
     </div>
   </header>
 
-  <!-- ========= ACCOUNT DASHBOARD ========= -->
-  <main class="account-shell">
-    <div class="account-container">
-      <!-- Page title -->
-      <h1 class="account-page-title">Your Account</h1>
 
-      <!-- Profile + stats header card -->
-      <section class="card account-header">
-        <div class="header-left">
+
+  <!-- =====================================================
+       MAIN
+       ===================================================== -->
+
+  <main class="account-shell">
+
+    <div class="account-container">
+
+
+      <!-- PAGE TITLE -->
+
+      <div class="account-heading">
+
+        <div>
+          <span class="account-kicker">
+            MY LOCADO
+          </span>
+
+          <h1>
+            Your Account
+          </h1>
+        </div>
+
+      </div>
+
+
+
+      <!-- =================================================
+           PROFILE
+           ================================================= -->
+
+      <section class="card account-profile">
+
+        <div class="profile-info">
+
           <div class="avatar-ring">
-            <!-- ID kept for JS -->
-            <img
+            <div
               id="avatarImg"
               class="profile-avatar"
-              src="/placeholder-avatar.png"
-              alt="Profile avatar"
-            />
+            ></div>
           </div>
+
 
           <div class="profile-main">
-            <!-- IDs kept for JS -->
-            <h2 id="nameText" class="profile-name">Loading...</h2>
-            <p id="emailText" class="muted-text profile-email">Loading email…</p>
-            <button id="editProfileBtn" class="btn btn-light btn-sm">
-              Edit Profile
-            </button>
-          </div>
-        </div>
 
-        <div class="header-stats">
-          <div class="stat-pill">
-            <span class="stat-label">Wishlist</span>
-            <span id="wlCount" class="stat-value">0</span>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-label">Saved Stores</span>
-            <span id="storeCount" class="stat-value">0</span>
-          </div>
-          <div class="stat-pill">
-            <span class="stat-label">Addresses</span>
-            <span id="addressCount" class="stat-value">0</span>
-          </div>
-        </div>
-      </section>
+            <h2 id="nameText">
+              Loading...
+            </h2>
 
-      <!-- Two-column dashboard layout -->
-      <section class="account-columns">
-        <!-- LEFT COLUMN: notifications + security -->
-        <div class="account-column">
-          <!-- Notifications card -->
-          <section id="notificationsCard" class="card account-section">
-            <div class="section-header">
-              <div class="section-title-wrap">
-                <span class="section-icon">🔔</span>
-                <h3 class="section-title">Notifications</h3>
-              </div>
-              <span class="section-tag">Real-time updates</span>
-            </div>
-
-            <!-- ID kept for JS -->
-            <ul id="notificationsList" class="section-list">
-              <li class="muted-text">Failed to load notifications.</li>
-            </ul>
-          </section>
-
-          <!-- Security card -->
-          <section id="securityCard" class="card account-section">
-            <div class="section-header">
-              <div class="section-title-wrap">
-                <span class="section-icon">🔒</span>
-                <h3 class="section-title">Security</h3>
-              </div>
-              <span class="section-tag">Keep your account safe</span>
-            </div>
-
-            <!-- Form + IDs kept for JS -->
-            <form id="pwdForm" class="form-vertical">
-              <label class="field">
-                <span class="field-label">Current password</span>
-                <input
-                  id="currPwd"
-                  type="password"
-                  placeholder="Enter current password"
-                />
-              </label>
-
-              <label class="field">
-                <span class="field-label">New password</span>
-                <input
-                  id="newPwd"
-                  type="password"
-                  placeholder="Choose a strong password"
-                />
-              </label>
-
-              <label class="field">
-                <span class="field-label">Confirm new password</span>
-                <input
-                  id="confirmPwd"
-                  type="password"
-                  placeholder="Re-enter new password"
-                />
-              </label>
-
-              <button class="btn btn-primary full-width" type="submit">
-                Update Password
-              </button>
-            </form>
-          </section>
-        </div>
-
-        <!-- RIGHT COLUMN: wishlist, saved stores, addresses, support -->
-        <div class="account-column">
-          <!-- Wishlist -->
-          <section class="card account-section" id="wishlistCard">
-            <div class="section-header">
-              <div class="section-title-wrap">
-                <span class="section-icon">❤️</span>
-                <h3 class="section-title">Wishlist</h3>
-              </div>
-            </div>
-
-            <!-- ID kept for JS -->
-            <div id="wishlistArea" class="muted-text">
-              No items yet. Start saving your favourite looks.
-            </div>
-          </section>
-
-          <!-- Saved Stores -->
-          <section class="card account-section" id="savedCard">
-            <div class="section-header">
-              <div class="section-title-wrap">
-                <span class="section-icon">🏬</span>
-                <h3 class="section-title">Saved Stores</h3>
-              </div>
-            </div>
-
-            <!-- ID kept for JS -->
-            <div id="savedStoresArea" class="muted-text">
-              No saved stores. Follow your favourite local shops to see updates here.
-            </div>
-          </section>
-
-          <!-- Addresses -->
-          <section class="card account-section" id="addressesCard">
-            <div class="section-header">
-              <div class="section-title-wrap">
-                <span class="section-icon">📍</span>
-                <!-- ID kept for JS -->
-                <h3 id="addressesHeader" class="section-title">Addresses</h3>
-              </div>
-            </div>
-
-            <!-- ID kept for JS -->
-            <div id="addressArea" class="muted-text">
-              No addresses added yet.
-            </div>
-
-            <!-- ID kept for JS -->
-            <button id="addAddressBtn" class="btn btn-outline full-width">
-              + Add Address
-            </button>
-          </section>
-
-          <!-- Help & Support -->
-          <section class="card account-section" id="supportCard">
-            <div class="section-header">
-              <div class="section-title-wrap">
-                <span class="section-icon">🆘</span>
-                <h3 class="section-title">Help &amp; Support</h3>
-              </div>
-            </div>
-
-            <p class="muted-text">
-              Stuck somewhere? Open a support ticket and our team will get back
-              to you within 24 hours.
+            <p
+              id="emailText"
+              class="muted-text"
+            >
+              Loading email…
             </p>
 
-            <!-- ID kept for JS -->
-            <button id="openTicketBtn" class="btn btn-light full-width">
-              Open Support Ticket
-            </button>
-          </section>
+          </div>
+
         </div>
+
+
+        <button
+          id="wishlistTopBtn"
+          class="wishlist-summary"
+          type="button"
+          aria-label="Open wishlist"
+        >
+
+          <span>
+            Wishlist
+          </span>
+
+          <strong id="wlCount">
+            0
+          </strong>
+
+        </button>
+
       </section>
+
+
+
+      <!-- =================================================
+           QUICK ACTIONS
+           ================================================= -->
+
+      <section class="quick-grid">
+
+
+        <!-- SELLER -->
+
+        <section class="card quick-card">
+
+          <div class="quick-icon">
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M4 20h16"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+
+              <path
+                d="M6 20V8l6-3 6 3v12"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+
+              <path
+                d="M10 14h4v6h-4z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </div>
+
+
+          <div class="quick-content">
+
+            <h2>
+              Become a Seller
+            </h2>
+
+            <p>
+              Start selling your products to local customers.
+            </p>
+
+            <button
+              id="createStoreBtn"
+              class="btn btn-primary"
+              type="button"
+            >
+              Create Your Store
+            </button>
+
+          </div>
+
+        </section>
+
+
+
+        <!-- WISHLIST -->
+
+        <section
+          id="wishlistCard"
+          class="card quick-card clickable-card"
+          tabindex="0"
+          role="button"
+          aria-label="Open wishlist"
+        >
+
+          <div class="quick-icon">
+
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 20s-6.5-4.2-8.6-8.3C1.8 8.7 3.5 5 7.1 5c2 0 3.3 1 4.1 2.3C12 6 13.3 5 15.3 5c3.6 0 5.3 3.7 3.7 6.7C18.5 15.8 12 20 12 20z"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+
+          </div>
+
+
+          <div class="quick-content">
+
+            <h2>
+              Wishlist
+            </h2>
+
+            <p>
+              View the products you've saved for later.
+            </p>
+
+            <span class="text-action">
+              View Wishlist →
+            </span>
+
+          </div>
+
+        </section>
+
+      </section>
+
+
+
+      <!-- =================================================
+           SECURITY + NOTIFICATIONS
+           ================================================= -->
+
+      <section class="account-lower-grid">
+
+
+        <!-- SECURITY -->
+
+        <section class="card account-section">
+
+          <div class="section-title">
+
+            <span class="section-icon">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <rect
+                  x="5"
+                  y="11"
+                  width="14"
+                  height="9"
+                  rx="2"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                />
+
+                <path
+                  d="M8 11V8a4 4 0 118 0v3"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+            </span>
+
+
+            <div>
+              <h2>
+                Security
+              </h2>
+
+              <p>
+                Change your account password.
+              </p>
+            </div>
+
+          </div>
+
+
+          <form
+            id="pwdForm"
+            novalidate
+          >
+
+            <div class="password-grid">
+
+              <input
+                id="currPwd"
+                type="password"
+                placeholder="Current password"
+                autocomplete="current-password"
+                required
+              />
+
+              <input
+                id="newPwd"
+                type="password"
+                placeholder="New password"
+                autocomplete="new-password"
+                required
+              />
+
+              <input
+                id="confirmPwd"
+                type="password"
+                placeholder="Confirm new password"
+                autocomplete="new-password"
+                required
+              />
+
+            </div>
+
+
+            <div class="password-footer">
+
+              <p
+                id="passwordMessage"
+                class="form-message"
+                aria-live="polite"
+              ></p>
+
+              <button
+                id="updatePasswordBtn"
+                class="btn btn-primary"
+                type="submit"
+              >
+                Update Password
+              </button>
+
+            </div>
+
+          </form>
+
+        </section>
+
+
+
+        <!-- NOTIFICATIONS -->
+
+        <section class="card account-section notification-card">
+
+          <div class="section-title">
+
+            <span class="section-icon">
+
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                aria-hidden="true"
+              >
+                <path
+                  d="M15 17H9m9-1c-1.2-1.2-2-3-2-5V9a4 4 0 10-8 0v2c0 2-.8 3.8-2 5h12z"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+
+                <path
+                  d="M10 18a2 2 0 004 0"
+                  stroke="currentColor"
+                  stroke-width="1.8"
+                  stroke-linecap="round"
+                />
+              </svg>
+
+            </span>
+
+
+            <div>
+              <h2>
+                Notifications
+              </h2>
+
+              <p>
+                Important updates will appear here.
+              </p>
+            </div>
+
+          </div>
+
+
+          <div
+            id="notificationsList"
+            class="notification-empty"
+          >
+
+            <span class="notification-dot"></span>
+
+            <span>
+              No notifications yet.
+            </span>
+
+          </div>
+
+        </section>
+
+      </section>
+
+
     </div>
+
   </main>
 
+
+
+  <!-- =====================================================
+       ACCOUNT JAVASCRIPT
+       ===================================================== -->
+
   <script src="/account.js"></script>
+
+
   <script>
-    // Make the small profile icon always open the account page
-    const iconBtn = document.getElementById('accountIconBtn');
-    if (iconBtn) {
-      iconBtn.addEventListener('click', () => {
-        window.location.href = '/account.html';
-      });
+
+    /* Account icon */
+    const accountIconBtn =
+      document.getElementById("accountIconBtn");
+
+    accountIconBtn?.addEventListener("click", () => {
+      window.location.href = "/account.html";
+    });
+
+
+    /* Wishlist top button */
+    const wishlistTopBtn =
+      document.getElementById("wishlistTopBtn");
+
+    wishlistTopBtn?.addEventListener("click", () => {
+      window.location.href = "/wishlist.html";
+    });
+
+
+    /* Wishlist card */
+    const wishlistCard =
+      document.getElementById("wishlistCard");
+
+    function openWishlist() {
+      window.location.href = "/wishlist.html";
     }
+
+    wishlistCard?.addEventListener(
+      "click",
+      openWishlist
+    );
+
+    wishlistCard?.addEventListener(
+      "keydown",
+      (event) => {
+
+        if (
+          event.key === "Enter" ||
+          event.key === " "
+        ) {
+          event.preventDefault();
+          openWishlist();
+        }
+
+      }
+    );
+
+
+    /* Create store */
+    const createStoreBtn =
+      document.getElementById("createStoreBtn");
+
+    createStoreBtn?.addEventListener(
+      "click",
+      () => {
+        window.location.href = "/?openStore=1";
+      }
+    );
+
   </script>
+
 </body>
 </html>

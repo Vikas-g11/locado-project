@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1"
+  >
+
+  <meta
+    name="theme-color"
+    content="#f7f4ee"
+  >
+
+  <title>Search | ASHVIDHA</title>
+
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/search.css">
+</head>
+
+<body class="ashvidha-search-page">
+
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
+
+  <header class="search-header">
+
+    <div class="search-header-inner">
+
+      <!-- Back -->
+      <a
+        href="/"
+        class="search-back"
+        aria-label="Back to home"
+      >
+        <span aria-hidden="true">←</span>
+        <span>Back</span>
+      </a>
+
+
+      <!-- Brand -->
+      <a
+        href="/"
+        class="search-brand"
+        aria-label="ASHVIDHA home"
+      >
+
+        <img
+          src="/logo.png"
+          alt="ASHVIDHA"
+          class="search-brand-logo"
+        >
+
+        <span class="search-brand-text">
+          <strong>ASHVIDHA</strong>
+          <small>LOCAL STORES, SMARTER SHOPPING</small>
+        </span>
+
+      </a>
+
+
+      <!-- Search -->
+      <form
+        id="searchForm"
+        class="search-main-form"
+      >
+
+        <div class="search-input-wrap">
+
+          <input
+            id="searchInput"
+            class="search-input"
+            type="search"
+            placeholder="Search clothes, products or stores..."
+            autocomplete="off"
+            aria-label="Search"
+          >
+
+          <button
+            id="searchBtn"
+            class="search-submit"
+            type="submit"
+            aria-label="Search"
+          >
+
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+              <circle
+                cx="10.8"
+                cy="10.8"
+                r="6.8"
+              ></circle>
+
+              <path d="M16 16L21 21"></path>
+
+            </svg>
+
+          </button>
+
+        </div>
+
+      </form>
+
+
+      <!-- Wishlist -->
+      <a
+        href="/wishlist.html"
+        class="wishlist-header-btn"
+        aria-label="Wishlist"
+        title="Wishlist"
+      >
+
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <path
+            d="M20.8 8.7c0 5.5-8.8 10.5-8.8 10.5S3.2 14.2 3.2 8.7A4.7 4.7 0 0 1 12 6.1a4.7 4.7 0 0 1 8.8 2.6Z"
+          ></path>
+        </svg>
+
+      </a>
+
+    </div>
+
+  </header>
+
+
+
+  <!-- =====================================================
+       MAIN
+       ===================================================== -->
+
+  <main class="search-page">
+
+    <!-- Results heading -->
+
+    <section class="search-intro">
+
+      <div>
+
+        <span class="section-kicker">
+          LOCAL SEARCH
+        </span>
+
+        <h1 id="searchHeading">
+          Find what you need nearby.
+        </h1>
+
+        <p id="searchSummary">
+          Search for products available at local stores near you.
+        </p>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         FILTER BAR
+         ===================================================== -->
+
+    <section
+      class="filters-panel"
+      aria-label="Search filters"
+    >
+
+      <div class="filter-field">
+
+        <label
+          for="priceFilter"
+          class="filter-label"
+        >
+          PRICE
+        </label>
+
+        <select
+          id="priceFilter"
+          class="filter-select"
+        >
+
+          <option value="">
+            All Prices
+          </option>
+
+          <option value="0-500">
+            Under ₹500
+          </option>
+
+          <option value="500-1000">
+            ₹500 – ₹1,000
+          </option>
+
+          <option value="1000+">
+            ₹1,000+
+          </option>
+
+        </select>
+
+      </div>
+
+
+
+      <div class="filter-field">
+
+        <label
+          for="categoryFilter"
+          class="filter-label"
+        >
+          CATEGORY
+        </label>
+
+        <select
+          id="categoryFilter"
+          class="filter-select"
+        >
+
+          <option value="">
+            All Categories
+          </option>
+
+          <option value="Men">
+            Men
+          </option>
+
+          <option value="Women">
+            Women
+          </option>
+
+          <option value="Kids">
+            Kids
+          </option>
+
+        </select>
+
+      </div>
+
+
+
+      <button
+        id="clearFiltersBtn"
+        class="clear-filters-btn"
+        type="button"
+      >
+        Clear Filters
+      </button>
+
+    </section>
+
+
+
+    <!-- =====================================================
+         RESULTS
+         ===================================================== -->
+
+    <section class="results-section">
+
+      <div
+        id="productResults"
+        class="product-results"
+      >
+
+        <div class="empty-state">
+          Search for something to get started.
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <script src="/search.js"></script>
+
+</body>
+</html>

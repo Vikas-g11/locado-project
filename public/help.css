@@ -1,0 +1,2060 @@
+/* =========================================================
+   ASHVIDHA — HELP & SUPPORT
+   Compact / Clean Version
+   ========================================================= */
+
+.help-page {
+  background: #f7f4ee;
+  color: #17202b;
+  min-height: 100vh;
+}
+
+.help-page *,
+.help-page *::before,
+.help-page *::after {
+  box-sizing: border-box;
+}
+
+.help-page button,
+.help-page input,
+.help-page textarea,
+.help-page select {
+  font: inherit;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+.help-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  background: rgba(247, 244, 238, 0.97);
+
+  border-bottom: 1px solid #e2ddd5;
+
+  backdrop-filter: blur(12px);
+}
+
+.help-header-inner {
+  width: min(100% - 40px, 1240px);
+
+  min-height: 70px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns: auto 1fr auto;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+
+/* Back */
+
+.help-back {
+  display: inline-flex;
+
+  align-items: center;
+  justify-content: center;
+
+  gap: 6px;
+
+  min-width: 82px;
+  height: 42px;
+
+  padding: 0 13px;
+
+  border: 1px solid #d8d4cd;
+
+  border-radius: 10px;
+
+  background: #fff;
+
+  color: #17202b;
+
+  text-decoration: none;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  transition: 0.16s ease;
+}
+
+.help-back:hover {
+  border-color: #e5683a;
+  transform: translateY(-1px);
+}
+
+.help-back svg {
+  width: 18px;
+  height: 18px;
+
+  fill: none;
+  stroke: currentColor;
+
+  stroke-width: 2;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* Brand */
+
+.help-brand {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 10px;
+
+  width: fit-content;
+
+  color: inherit;
+
+  text-decoration: none;
+}
+
+.help-brand-mark {
+  width: 38px;
+  height: 38px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 10px;
+
+  background: #17202b;
+
+  color: #fff;
+
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.help-brand-text {
+  display: flex;
+  flex-direction: column;
+
+  gap: 2px;
+}
+
+.help-brand-text strong {
+  font-size: 18px;
+
+  line-height: 1;
+}
+
+.help-brand-text small {
+  color: #687487;
+
+  font-size: 9px;
+
+  letter-spacing: 0.1em;
+
+  text-transform: uppercase;
+}
+
+
+/* Header buttons */
+
+.help-header-actions {
+  display: flex;
+  align-items: center;
+
+  gap: 8px;
+}
+
+.help-icon-btn {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #d8d4cd;
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  color: #17202b;
+
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition: 0.16s ease;
+}
+
+.help-icon-btn:hover {
+  border-color: #e5683a;
+
+  color: #e5683a;
+
+  transform: translateY(-1px);
+}
+
+.help-icon-btn svg {
+  width: 21px;
+  height: 21px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.9;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* =========================================================
+   MAIN
+   ========================================================= */
+
+.help-main {
+  width: min(100% - 40px, 1120px);
+
+  margin: 0 auto;
+
+  padding: 32px 0 55px;
+}
+
+
+/* =========================================================
+   HERO
+   ========================================================= */
+
+.help-hero {
+  min-height: 250px;
+
+  display: grid;
+
+  grid-template-columns: 1fr 230px;
+
+  align-items: center;
+
+  gap: 25px;
+
+  padding: 38px 45px;
+
+  border: 1px solid #e2ddd5;
+
+  border-radius: 20px;
+
+  background: #fff;
+
+  box-shadow:
+    0 12px 32px rgba(23, 32, 43, 0.045);
+}
+
+.help-hero-copy {
+  max-width: 620px;
+}
+
+.help-kicker,
+.section-kicker {
+  display: inline-block;
+
+  color: #e5683a;
+
+  font-size: 11px;
+
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+
+  text-transform: uppercase;
+}
+
+.help-hero h1 {
+  margin: 10px 0 12px;
+
+  font-size: clamp(38px, 5vw, 58px);
+
+  line-height: 1;
+
+  letter-spacing: -0.055em;
+}
+
+.help-hero h1 span {
+  color: #e5683a;
+}
+
+.help-hero p {
+  max-width: 570px;
+
+  margin: 0;
+
+  color: #687487;
+
+  font-size: 15px;
+
+  line-height: 1.55;
+}
+
+
+/* Hero illustration */
+
+.help-hero-visual {
+  position: relative;
+
+  width: 210px;
+  height: 210px;
+
+  justify-self: end;
+}
+
+.hero-circle {
+  position: absolute;
+
+  border-radius: 50%;
+}
+
+.hero-circle-one {
+  width: 175px;
+  height: 175px;
+
+  top: 18px;
+  left: 17px;
+
+  background: rgba(229, 104, 58, 0.07);
+
+  border: 1px solid rgba(229, 104, 58, 0.15);
+}
+
+.hero-circle-two {
+  width: 135px;
+  height: 135px;
+
+  top: 38px;
+  left: 37px;
+
+  background: rgba(247, 244, 238, 0.8);
+
+  border: 1px solid rgba(23, 32, 43, 0.07);
+}
+
+.hero-store-icon {
+  position: absolute;
+
+  top: 65px;
+  left: 65px;
+
+  width: 80px;
+  height: 80px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 20px;
+
+  background: #fff;
+
+  color: #e5683a;
+
+  box-shadow:
+    0 12px 25px rgba(23, 32, 43, 0.10);
+}
+
+.hero-store-icon svg {
+  width: 47px;
+  height: 47px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.6;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+
+/* =========================================================
+   SECTIONS
+   ========================================================= */
+
+.help-section {
+  margin-top: 48px;
+}
+
+.section-intro {
+  margin-bottom: 18px;
+}
+
+.section-intro h2,
+.report-copy h2,
+.about-content h2,
+.contact-section h2 {
+  margin: 7px 0 5px;
+
+  font-size: 27px;
+
+  line-height: 1.15;
+
+  letter-spacing: -0.035em;
+}
+
+.section-intro p,
+.report-copy > p {
+  margin: 0;
+
+  color: #687487;
+
+  font-size: 13px;
+
+  line-height: 1.55;
+}
+
+
+/* =========================================================
+   HELP TOPICS
+   ========================================================= */
+
+.help-topic-grid {
+  display: grid;
+
+  grid-template-columns: repeat(2, 1fr);
+
+  gap: 11px;
+}
+
+.help-topic-card {
+  min-height: 105px;
+
+  display: grid;
+
+  grid-template-columns: 44px 1fr auto;
+
+  align-items: center;
+
+  gap: 13px;
+
+  padding: 16px;
+
+  border: 1px solid #e2ddd5;
+
+  border-radius: 13px;
+
+  background: #fff;
+
+  color: #17202b;
+
+  text-align: left;
+
+  cursor: pointer;
+
+  box-shadow:
+    0 5px 16px rgba(23, 32, 43, 0.025);
+
+  transition: 0.16s ease;
+}
+
+.help-topic-card:hover {
+  border-color: #d5b6a7;
+
+  box-shadow:
+    0 9px 22px rgba(23, 32, 43, 0.06);
+
+  transform: translateY(-1px);
+}
+
+.topic-icon {
+  width: 44px;
+  height: 44px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 11px;
+
+  background: #fff2eb;
+
+  color: #e5683a;
+}
+
+.topic-icon svg {
+  width: 23px;
+  height: 23px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.6;
+
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.topic-content {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 4px;
+}
+
+.topic-content strong {
+  font-size: 14px;
+  line-height: 1.2;
+}
+
+.topic-content > span {
+  color: #687487;
+
+  font-size: 11.5px;
+
+  line-height: 1.4;
+}
+
+.topic-arrow {
+  color: #e5683a;
+
+  font-size: 19px;
+}
+
+
+/* =========================================================
+   FAQ
+   ========================================================= */
+
+.faq-section {
+  max-width: 900px;
+}
+
+.faq-list {
+  border-top: 1px solid #ddd8d0;
+}
+
+.faq-item {
+  border-bottom: 1px solid #ddd8d0;
+}
+
+
+/*
+   QUESTION
+   */
+
+.faq-question {
+  width: 100%;
+
+  min-height: 57px;
+
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 15px;
+
+  padding: 0;
+
+  border: 0;
+
+  background: transparent;
+
+  color: #17202b;
+
+  font-size: 14px;
+
+  font-weight: 700;
+
+  text-align: left;
+
+  cursor: pointer;
+}
+
+.faq-question:hover {
+  color: #e5683a;
+}
+
+
+/*
+   PLUS ICON
+   */
+
+.faq-icon {
+  width: 27px;
+  height: 27px;
+
+  flex: 0 0 27px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #d8d4cd;
+
+  border-radius: 50%;
+
+  color: #687487;
+
+  font-size: 17px;
+
+  font-weight: 400;
+
+  transition:
+    transform 180ms ease,
+    background 180ms ease,
+    color 180ms ease;
+}
+
+.faq-item.open .faq-icon {
+  background: #17202b;
+
+  color: #fff;
+
+  transform: rotate(45deg);
+}
+
+
+/*
+   ANSWER
+   */
+
+.faq-answer {
+  display: grid;
+
+  grid-template-rows: 0fr;
+
+  transition:
+    grid-template-rows 220ms ease;
+}
+
+.faq-answer p {
+  min-height: 0;
+
+  overflow: hidden;
+
+  margin: 0;
+
+  padding: 0;
+
+  color: #687487;
+
+  font-size: 13px;
+
+  line-height: 1.65;
+}
+
+
+/*
+   THIS IS THE IMPORTANT PART:
+   Answer appears directly underneath
+   the clicked question.
+   */
+
+.faq-item.open .faq-answer {
+  grid-template-rows: 1fr;
+}
+
+.faq-item.open .faq-answer p {
+  padding:
+    0
+    40px
+    17px
+    0;
+}
+
+
+/* =========================================================
+   REPORT PROBLEM
+   ========================================================= */
+
+.report-section {
+  display: grid;
+
+  grid-template-columns:
+    minmax(0, 0.8fr)
+    minmax(0, 1.2fr);
+
+  gap: 38px;
+
+  margin-top: 50px;
+
+  padding: 30px;
+
+  border: 1px solid #e2ddd5;
+
+  border-radius: 18px;
+
+  background: #fff;
+
+  box-shadow:
+    0 10px 28px rgba(23, 32, 43, 0.04);
+}
+
+.report-copy {
+  padding-top: 4px;
+}
+
+.report-copy h2 {
+  font-size: 30px;
+}
+
+.report-note {
+  display: flex;
+
+  align-items: flex-start;
+
+  gap: 8px;
+
+  margin-top: 20px;
+
+  padding: 11px;
+
+  border-radius: 10px;
+
+  background: #f8f5ef;
+
+  color: #687487;
+
+  font-size: 11px;
+
+  line-height: 1.45;
+}
+
+.report-note-icon {
+  flex: 0 0 auto;
+
+  width: 18px;
+  height: 18px;
+
+  color: #e5683a;
+}
+
+.report-note-icon svg {
+  width: 18px;
+  height: 18px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.6;
+
+  stroke-linecap: round;
+}
+
+
+/* =========================================================
+   FORM
+   ========================================================= */
+
+.support-form {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 5px;
+}
+
+.form-field label {
+  color: #17202b;
+
+  font-size: 12px;
+
+  font-weight: 750;
+}
+
+.form-field input,
+.form-field select,
+.form-field textarea {
+  width: 100%;
+
+  border: 1px solid #d8d4cd;
+
+  border-radius: 8px;
+
+  outline: none;
+
+  background: #fff;
+
+  color: #17202b;
+
+  transition: 0.16s ease;
+}
+
+.form-field input,
+.form-field select {
+  height: 42px;
+
+  padding: 0 11px;
+
+  font-size: 13px;
+}
+
+.form-field textarea {
+  min-height: 105px;
+
+  padding: 10px 11px;
+
+  resize: vertical;
+
+  font-size: 13px;
+
+  line-height: 1.5;
+}
+
+.form-field input::placeholder,
+.form-field textarea::placeholder {
+  color: #9aa2ad;
+}
+
+.form-field input:focus,
+.form-field select:focus,
+.form-field textarea:focus {
+  border-color: #e5683a;
+
+  box-shadow:
+    0 0 0 3px rgba(229, 104, 58, 0.09);
+}
+
+.form-field.has-error input,
+.form-field.has-error select,
+.form-field.has-error textarea {
+  border-color: #d83232;
+}
+
+.field-label-row {
+  display: flex;
+
+  justify-content: space-between;
+
+  gap: 10px;
+}
+
+.character-counter {
+  color: #8a929c;
+
+  font-size: 10px;
+}
+
+.field-error {
+  min-height: 13px;
+
+  color: #d83232;
+
+  font-size: 10px;
+}
+
+.support-submit {
+  min-height: 44px;
+
+  display: inline-flex;
+
+  align-items: center;
+
+  justify-content: center;
+
+  gap: 8px;
+
+  border: 1px solid #e5683a;
+
+  border-radius: 8px;
+
+  background: #e5683a;
+
+  color: #fff;
+
+  font-size: 13px;
+
+  font-weight: 750;
+
+  cursor: pointer;
+
+  transition: 0.16s ease;
+}
+
+.support-submit:hover {
+  background: #d95e32;
+
+  transform: translateY(-1px);
+
+  box-shadow:
+    0 7px 18px rgba(229, 104, 58, 0.18);
+}
+
+.support-submit svg {
+  width: 17px;
+  height: 17px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.8;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+}
+
+.form-status {
+  min-height: 16px;
+
+  margin: 0;
+
+  font-size: 11px;
+}
+
+.form-status.success {
+  color: #287a51;
+}
+
+.form-status.error {
+  color: #d83232;
+}
+
+
+/* =========================================================
+   ABOUT
+   ========================================================= */
+
+.about-section {
+  display: grid;
+
+  grid-template-columns: 70px 1fr;
+
+  gap: 23px;
+
+  max-width: 850px;
+
+  margin: 55px auto 0;
+
+  padding: 30px 0;
+
+  border-top: 1px solid #ddd8d0;
+
+  border-bottom: 1px solid #ddd8d0;
+}
+
+.about-mark {
+    width: 108px;
+    height: 108px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    background: transparent;
+    border: none;
+    border-radius: 0;
+
+    overflow: visible;
+}
+
+.about-mark img {
+    display: block;
+
+    width: 70px;
+    height: 70px;
+
+    object-fit: contain;
+}
+
+.about-content h2 {
+  font-size: 28px;
+}
+
+.about-content p {
+  max-width: 680px;
+
+  margin: 0 0 10px;
+
+  color: #687487;
+
+  font-size: 13px;
+
+  line-height: 1.65;
+}
+
+.founder-note {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 2px;
+
+  margin-top: 17px;
+
+  padding-left: 12px;
+
+  border-left: 3px solid #e5683a;
+}
+
+.founder-note strong {
+  font-size: 13px;
+}
+
+.founder-note span {
+  color: #687487;
+
+  font-size: 11px;
+}
+
+
+/* =========================================================
+   CONTACT
+   ========================================================= */
+
+.contact-section {
+  display: flex;
+
+  align-items: center;
+
+  justify-content: space-between;
+
+  gap: 25px;
+
+  margin-top: 42px;
+
+  padding: 22px 25px;
+
+  border: 1px solid #e2ddd5;
+
+  border-radius: 14px;
+
+  background: #fff;
+}
+
+.contact-section h2 {
+  font-size: 21px;
+}
+
+.contact-email-box {
+  min-width: 270px;
+}
+
+.contact-email-box > span {
+  display: block;
+
+  margin-bottom: 5px;
+
+  color: #8a929c;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.contact-email-row {
+  display: flex;
+
+  align-items: center;
+
+  gap: 10px;
+}
+
+.contact-email-row a {
+  color: #17202b;
+
+  font-size: 13px;
+
+  font-weight: 700;
+
+  text-decoration: none;
+}
+
+.contact-email-row a:hover {
+  color: #e5683a;
+}
+
+.contact-email-row button {
+  display: inline-flex;
+
+  align-items: center;
+
+  gap: 4px;
+
+  height: 31px;
+
+  padding: 0 8px;
+
+  border: 1px solid #d8d4cd;
+
+  border-radius: 7px;
+
+  background: #fff;
+
+  color: #17202b;
+
+  font-size: 10px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+.contact-email-row button:hover {
+  color: #e5683a;
+
+  border-color: #e5683a;
+}
+
+.contact-email-row button svg {
+  width: 13px;
+  height: 13px;
+
+  fill: none;
+
+  stroke: currentColor;
+
+  stroke-width: 1.5;
+
+  stroke-linecap: round;
+
+  stroke-linejoin: round;
+}
+
+#copyStatus {
+  display: block;
+
+  min-height: 13px;
+
+  margin-top: 4px;
+
+  color: #287a51;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   FOOTER
+   ========================================================= */
+
+.help-footer {
+  border-top: 1px solid #e2ddd5;
+
+  background: #f1ede6;
+}
+
+.help-footer-inner {
+  width: min(100% - 40px, 1120px);
+
+  min-height: 80px;
+
+  margin: 0 auto;
+
+  display: grid;
+
+  grid-template-columns: 1fr auto 1fr;
+
+  align-items: center;
+
+  gap: 20px;
+}
+
+.footer-brand {
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 3px;
+}
+
+.footer-brand strong {
+  font-size: 14px;
+
+  letter-spacing: 0.04em;
+}
+
+.footer-brand span {
+  color: #687487;
+
+  font-size: 9px;
+
+  letter-spacing: 0.08em;
+
+  text-transform: uppercase;
+}
+
+.footer-links {
+  display: flex;
+
+  gap: 17px;
+}
+
+.footer-links a {
+  color: #687487;
+
+  font-size: 11px;
+
+  text-decoration: none;
+}
+
+.footer-links a:hover {
+  color: #e5683a;
+}
+
+.footer-credit {
+  justify-self: end;
+
+  color: #8a929c;
+
+  font-size: 10px;
+}
+
+
+/* =========================================================
+   SEARCH OVERLAY
+   ========================================================= */
+
+.help-search-overlay {
+  position: fixed;
+
+  inset: 0;
+
+  z-index: 1000;
+
+  display: grid;
+
+  place-items: center;
+
+  padding: 20px;
+
+  background: rgba(23, 32, 43, 0.36);
+
+  backdrop-filter: blur(5px);
+}
+
+.help-search-overlay.hidden {
+  display: none;
+}
+
+.help-search-card {
+  position: relative;
+
+  width: min(100%, 480px);
+
+  padding: 30px;
+
+  border-radius: 17px;
+
+  border: 1px solid #e2ddd5;
+
+  background: #fff;
+
+  box-shadow:
+    0 22px 55px rgba(23, 32, 43, 0.18);
+}
+
+.help-search-card h2 {
+  margin: 7px 0;
+
+  font-size: 26px;
+}
+
+.help-search-card p {
+  margin: 0 0 18px;
+
+  color: #687487;
+
+  font-size: 13px;
+}
+
+.search-close-btn {
+  position: absolute;
+
+  top: 12px;
+  right: 12px;
+
+  width: 31px;
+  height: 31px;
+
+  display: grid;
+  place-items: center;
+
+  border: 1px solid #d8d4cd;
+
+  border-radius: 50%;
+
+  background: #fff;
+
+  color: #17202b;
+
+  font-size: 20px;
+
+  cursor: pointer;
+}
+
+.help-search-form {
+  display: grid;
+
+  grid-template-columns: 1fr auto;
+
+  gap: 7px;
+}
+
+.help-search-form input {
+  height: 43px;
+
+  padding: 0 11px;
+
+  border: 1px solid #d8d4cd;
+
+  border-radius: 8px;
+
+  outline: none;
+
+  font-size: 13px;
+}
+
+.help-search-form input:focus {
+  border-color: #e5683a;
+}
+
+.help-search-form button {
+  height: 43px;
+
+  padding: 0 16px;
+
+  border: 0;
+
+  border-radius: 8px;
+
+  background: #17202b;
+
+  color: #fff;
+
+  font-size: 12px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+}
+
+
+/* =========================================================
+   MOBILE
+   ========================================================= */
+
+@media (max-width: 800px) {
+
+  .help-header-inner {
+    width: min(100% - 25px, 1120px);
+
+    gap: 10px;
+  }
+
+  .help-brand-text small {
+    display: none;
+  }
+
+  .help-main {
+    width: min(100% - 25px, 1120px);
+
+    padding-top: 23px;
+  }
+
+  .help-hero {
+    grid-template-columns: 1fr;
+
+    padding: 30px;
+
+    min-height: 0;
+  }
+
+  .help-hero-visual {
+    display: none;
+  }
+
+  .help-topic-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .report-section {
+    grid-template-columns: 1fr;
+
+    gap: 25px;
+
+    padding: 25px;
+  }
+
+  .contact-section {
+    flex-direction: column;
+
+    align-items: flex-start;
+  }
+
+  .contact-email-box {
+    width: 100%;
+  }
+
+  .help-footer-inner {
+    grid-template-columns: 1fr;
+
+    padding: 20px 0;
+  }
+
+  .footer-credit {
+    justify-self: start;
+  }
+
+}
+
+
+@media (max-width: 520px) {
+
+  .help-header-inner {
+    min-height: 64px;
+  }
+
+  .help-back {
+    width: 40px;
+    min-width: 40px;
+
+    padding: 0;
+  }
+
+  .help-back span {
+    display: none;
+  }
+
+  .help-brand-mark {
+    width: 34px;
+    height: 34px;
+  }
+
+  .help-brand-text strong {
+    font-size: 15px;
+  }
+
+  .help-icon-btn {
+    width: 39px;
+    height: 39px;
+  }
+
+  .help-main {
+    width: min(100% - 18px, 1120px);
+  }
+
+  .help-hero {
+    padding: 25px 20px;
+
+    border-radius: 16px;
+  }
+
+  .help-hero h1 {
+    font-size: 40px;
+  }
+
+  .help-section {
+    margin-top: 40px;
+  }
+
+  .help-topic-card {
+    min-height: 96px;
+
+    padding: 13px;
+  }
+
+  .topic-icon {
+    width: 40px;
+    height: 40px;
+  }
+
+  .topic-content strong {
+    font-size: 13px;
+  }
+
+  .topic-content > span {
+    font-size: 10.5px;
+  }
+
+  .faq-question {
+    min-height: 54px;
+
+    font-size: 13px;
+  }
+
+  .faq-item.open .faq-answer p {
+    padding:
+      0
+      25px
+      15px
+      0;
+  }
+
+  .report-section {
+    padding: 20px 16px;
+  }
+
+  .about-section {
+    grid-template-columns: 1fr;
+
+    gap: 15px;
+
+    padding: 25px 0;
+  }
+
+  .contact-section {
+    padding: 19px;
+  }
+
+  .contact-email-row {
+    flex-wrap: wrap;
+  }
+
+  .help-search-form {
+    grid-template-columns: 1fr;
+  }
+
+}
+/* =========================================================
+   ASHVIDHA — FINAL MOBILE COMPACT LAYOUT
+   Add this at the VERY END of help.css
+   ========================================================= */
+
+@media (max-width: 767px) {
+
+  /* -------------------------------------------------------
+     1. GLOBAL MOBILE CONTROL
+     ------------------------------------------------------- */
+
+  .help-page {
+    overflow-x: hidden;
+  }
+
+  .help-page *,
+  .help-page *::before,
+  .help-page *::after {
+    box-sizing: border-box;
+  }
+
+  .help-container,
+  .help-inner,
+  .help-content,
+  .help-main {
+    width: 100%;
+    max-width: 100%;
+  }
+
+
+  /* -------------------------------------------------------
+     2. HEADER
+     Keep everything in one compact row.
+     ------------------------------------------------------- */
+
+  .help-header {
+    min-height: 56px;
+    padding: 8px 14px;
+  }
+
+  .help-header-inner {
+    min-height: 40px;
+    gap: 8px;
+    padding: 0;
+  }
+
+  .help-back-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    padding: 0;
+    border-radius: 9px;
+  }
+
+  .help-brand {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .help-brand img {
+    width: 30px;
+    height: 30px;
+  }
+
+  .help-brand-text {
+    min-width: 0;
+  }
+
+  .help-brand-title {
+    font-size: 15px;
+    line-height: 1.1;
+  }
+
+  .help-brand-subtitle {
+    display: none;
+  }
+
+  .help-search-btn {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    border-radius: 9px;
+  }
+
+
+  /* -------------------------------------------------------
+     3. HERO
+     Reduce the large vertical space.
+     ------------------------------------------------------- */
+
+  .help-hero {
+    padding: 22px 14px 20px;
+  }
+
+  .help-hero-inner {
+    padding: 0;
+  }
+
+  .help-hero-kicker {
+    margin-bottom: 6px;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .help-hero h1,
+  .help-hero-title {
+    font-size: 26px;
+    line-height: 1.12;
+    margin-bottom: 8px;
+  }
+
+  .help-hero p,
+  .help-hero-description {
+    max-width: 100%;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 0;
+  }
+
+
+  /* -------------------------------------------------------
+     4. MAIN CONTENT
+     Smaller side margins = more usable screen width.
+     ------------------------------------------------------- */
+
+  .help-section {
+    padding: 22px 14px;
+  }
+
+  .help-section + .help-section {
+    padding-top: 18px;
+  }
+
+  .section-kicker {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+  }
+
+  .section-heading h2,
+  .help-section h2 {
+    font-size: 20px;
+    line-height: 1.2;
+    margin-top: 3px;
+  }
+
+
+  /* -------------------------------------------------------
+     5. TOPIC CARDS
+     Compact cards instead of giant blocks.
+     ------------------------------------------------------- */
+
+  .help-topics-grid,
+  .topics-grid,
+  .help-topic-grid {
+    grid-template-columns: 1fr !important;
+    gap: 9px;
+  }
+
+  .help-topic-card {
+    min-height: 0;
+    height: auto;
+    padding: 13px 14px;
+    border-radius: 11px;
+  }
+
+  .help-topic-card h3 {
+    font-size: 14px;
+    line-height: 1.25;
+    margin-bottom: 3px;
+  }
+
+  .help-topic-card p {
+    font-size: 11.5px;
+    line-height: 1.4;
+    margin: 0;
+  }
+
+  .help-topic-card-icon {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+  }
+
+
+  /* -------------------------------------------------------
+     6. FAQ
+     Keep questions compact and answers readable.
+     ------------------------------------------------------- */
+
+  .faq-section {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .faq-list {
+    gap: 7px;
+  }
+
+  .faq-item {
+    border-radius: 10px;
+  }
+
+  .faq-question {
+    min-height: 48px;
+    padding: 11px 12px;
+    gap: 8px;
+    font-size: 13px;
+    line-height: 1.35;
+    text-align: left;
+  }
+
+  .faq-question span,
+  .faq-question-text {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .faq-question svg,
+  .faq-question .faq-icon,
+  .faq-question .faq-arrow {
+    flex: 0 0 auto;
+    width: 16px;
+    height: 16px;
+  }
+
+  .faq-answer {
+    font-size: 12px;
+    line-height: 1.55;
+  }
+
+  .faq-answer-inner {
+    padding: 0 12px 12px;
+  }
+
+  .faq-item.open .faq-answer-inner {
+    padding-top: 0;
+  }
+
+
+  /* -------------------------------------------------------
+     7. SUPPORT FORM
+     Don't make every field unnecessarily tall.
+     ------------------------------------------------------- */
+
+  .support-section {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .support-form {
+    gap: 11px;
+  }
+
+  .form-field {
+    gap: 5px;
+  }
+
+  .form-field label {
+    font-size: 12px;
+  }
+
+  .form-field input,
+  .form-field select,
+  .form-field textarea,
+  .support-form input,
+  .support-form select,
+  .support-form textarea {
+    width: 100%;
+    max-width: 100%;
+    min-height: 42px;
+    padding: 10px 11px;
+    border-radius: 9px;
+    font-size: 13px;
+  }
+
+  .form-field textarea,
+  .support-form textarea {
+    min-height: 105px;
+    resize: vertical;
+  }
+
+  .field-error {
+    font-size: 10.5px;
+    line-height: 1.35;
+  }
+
+
+  /* -------------------------------------------------------
+     8. CHARACTER COUNTER
+     Keep it close to textarea.
+     ------------------------------------------------------- */
+
+  .message-counter,
+  .character-counter {
+    margin-top: 3px;
+    font-size: 10px;
+    text-align: right;
+  }
+
+
+  /* -------------------------------------------------------
+     9. SUPPORT BUTTON
+     One clear action, not a giant button.
+     ------------------------------------------------------- */
+
+  .support-submit,
+  .support-form button[type="submit"] {
+    width: 100%;
+    min-height: 44px;
+    border-radius: 9px;
+    font-size: 13px;
+    margin-top: 3px;
+  }
+
+
+  /* -------------------------------------------------------
+     10. FORM STATUS
+     ------------------------------------------------------- */
+
+  .form-status {
+    padding: 9px 10px;
+    border-radius: 8px;
+    font-size: 11px;
+    line-height: 1.4;
+  }
+
+
+  /* -------------------------------------------------------
+     11. EMAIL / CONTACT AREA
+     Compact horizontal arrangement.
+     ------------------------------------------------------- */
+
+  .support-contact,
+  .contact-card,
+  .support-email-card {
+    padding: 13px;
+    border-radius: 10px;
+  }
+
+  .support-email,
+  .support-email-link {
+    font-size: 13px;
+    word-break: break-word;
+  }
+
+  .copy-email-btn {
+    min-height: 36px;
+    padding: 0 11px;
+    border-radius: 8px;
+    font-size: 11px;
+  }
+
+
+  /* -------------------------------------------------------
+     12. ABOUT ASHVIDHA
+     Don't let this become another giant section.
+     ------------------------------------------------------- */
+
+  .about-section {
+    padding-top: 20px;
+    padding-bottom: 20px;
+  }
+
+  .about-card {
+    padding: 14px;
+    border-radius: 11px;
+  }
+
+  .about-card h3 {
+    font-size: 15px;
+    margin-bottom: 5px;
+  }
+
+  .about-card p {
+    font-size: 12px;
+    line-height: 1.55;
+    margin-bottom: 7px;
+  }
+
+
+  /* -------------------------------------------------------
+     13. FOUNDER / PERSONAL NOTE
+     Keep your name visible without creating another
+     oversized card.
+     ------------------------------------------------------- */
+
+  .founder-note {
+    padding: 13px 14px;
+    border-radius: 10px;
+  }
+
+  .founder-note h3 {
+    font-size: 14px;
+    margin-bottom: 4px;
+  }
+
+  .founder-note p {
+    font-size: 11.5px;
+    line-height: 1.5;
+  }
+
+
+  /* -------------------------------------------------------
+     14. SEARCH OVERLAY
+     ------------------------------------------------------- */
+
+  .search-overlay {
+    padding: 14px;
+  }
+
+  .search-overlay-card {
+    width: 100%;
+    max-width: 100%;
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .search-overlay-card h2 {
+    font-size: 21px;
+    line-height: 1.2;
+    margin-bottom: 12px;
+  }
+
+  .search-overlay-card input {
+    min-height: 43px;
+    font-size: 13px;
+  }
+
+  .search-overlay-card button[type="submit"] {
+    min-height: 43px;
+    padding: 0 13px;
+    font-size: 12px;
+  }
+
+
+  /* -------------------------------------------------------
+     15. FOOTER
+     Reduce unnecessary vertical height.
+     ------------------------------------------------------- */
+
+  .help-footer {
+    padding: 18px 14px;
+  }
+
+  .help-footer-inner {
+    gap: 8px;
+  }
+
+  .help-footer p {
+    font-size: 10.5px;
+    line-height: 1.45;
+  }
+
+
+  /* -------------------------------------------------------
+     16. REMOVE LARGE DECORATIVE SPACING
+     ------------------------------------------------------- */
+
+  .help-hero + .help-section {
+    margin-top: 0;
+  }
+
+  .help-section:last-of-type {
+    padding-bottom: 18px;
+  }
+
+
+  /* -------------------------------------------------------
+     17. PREVENT HORIZONTAL SCROLL
+     ------------------------------------------------------- */
+
+  .help-page,
+  .help-page main,
+  .help-page section,
+  .help-page article,
+  .help-page form {
+    max-width: 100%;
+  }
+
+  .help-page img,
+  .help-page svg {
+    max-width: 100%;
+  }
+
+
+  /* -------------------------------------------------------
+     18. VERY SMALL PHONES
+     ------------------------------------------------------- */
+
+  @media (max-width: 380px) {
+
+    .help-header {
+      padding-left: 11px;
+      padding-right: 11px;
+    }
+
+    .help-hero {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    .help-section {
+      padding-left: 12px;
+      padding-right: 12px;
+    }
+
+    .help-hero h1,
+    .help-hero-title {
+      font-size: 23px;
+    }
+
+    .help-topic-card {
+      padding: 11px 12px;
+    }
+
+    .faq-question {
+      padding: 10px 11px;
+      font-size: 12.5px;
+    }
+
+    .faq-answer-inner {
+      padding-left: 11px;
+      padding-right: 11px;
+      padding-bottom: 11px;
+    }
+
+  }
+
+}

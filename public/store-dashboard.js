@@ -1,7 +1,6 @@
-(async function() {
+(async function () {
 
-  const qs = new URLSearchParams(location.search);
-  const storeId = qs.get("storeId");
+  const storeId = localStorage.getItem("storeId");
 
   if (!storeId) {
     alert("Invalid Store Login");
@@ -11,85 +10,270 @@
 
   const productList = document.getElementById("productList");
   const storeNameEl = document.getElementById("storeName");
+  const searchInput = document.getElementById("storeSearch");
+  const sortSelect = document.getElementById("sortSelect");
 
-  // Fetch store info
-  const storeRes = await fetch("/api/stores");
-  const storesJson = await storeRes.json();
-  const store = storesJson.stores.find(s => s._id === storeId);
+  const statTotal = document.getElementById("statTotal");
+  const statStock = document.getElementById("statStock");
+  const statHidden = document.getElementById("statHidden");
 
-  if (store) storeNameEl.textContent = store.storeName;
+  let allProducts = [];
 
-  // Fetch products
-  const res = await fetch(`/api/products?storeId=${storeId}`);
-  const data = await res.json();
-  const products = data.products || [];
+  /* ==============================
+     FETCH STORE INFO
+  ============================== */
 
-  productList.innerHTML = "";
+  try {
+    const storeRes = await fetch("/api/stores");
+    const storesJson = await storeRes.json();
+    const store = storesJson.stores.find(s => s._id === storeId);
 
-  products.forEach(prod => {
-    const card = document.createElement("div");
-    card.className = "prod-card";
+    if (store) storeNameEl.textContent = store.storeName;
+  } catch (err) {
+    console.error("Store fetch error:", err);
+  }
 
-    card.innerHTML = `
-      <img src="${prod.images?.[0] || prod.imageUrl}" class="prod-img">
+  /* ==============================
+     FETCH PRODUCTS
+  ============================== */
 
-      <p class="prod-title">${prod.name}</p>
-      <p class="prod-meta">Price: ₹${prod.price}</p>
-      <p class="prod-meta">Stock: ${prod.quantity || 0}</p>
+  try {
+    const res = await fetch(`/api/products?storeId=${storeId}`);
+    const data = await res.json();
+    allProducts = data.products || [];
 
-      <div class="btn-row">
-        <button class="btn-small btn-stock">Update Stock</button>
-        <button class="btn-small btn-edit">Edit Product</button>
-        <button class="btn-small btn-hide">${prod.hidden ? "Unhide" : "Hide"} Product</button>
-        <button class="btn-small btn-delete">Delete Product</button>
-      </div>
-    `;
+    updateStats(allProducts);
+    renderProducts(allProducts);
+  } catch (err) {
+    console.error("Product fetch error:", err);
+  }
 
-    /* --- BUTTON FUNCTIONS --- */
+  /* ==============================
+     UPDATE STATS
+  ============================== */
 
-    // Update Stock
-    card.querySelector(".btn-stock").onclick = async () => {
-      let q = prompt("Enter new stock quantity:", prod.quantity);
-      if (q === null) return;
+  function updateStats(list) {
+    statTotal.textContent = list.length;
 
-      await fetch(`/api/products/${prod._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ quantity: Number(q) })
-      });
+    const totalStock = list.reduce((sum, p) => sum + (p.quantity || 0), 0);
+    statStock.textContent = totalStock;
 
-      location.reload();
-    };
+    const hiddenCount = list.filter(p => p.hidden).length;
+    statHidden.textContent = hiddenCount;
+  }
 
-    // Delete
-    card.querySelector(".btn-delete").onclick = async () => {
-      if (!confirm("Delete this product permanently?")) return;
+  /* ==============================
+     RENDER PRODUCTS
+  ============================== */
 
-      await fetch(`/api/products/${prod._id}`, { method: "DELETE" });
-      location.reload();
-    };
+  function renderProducts(list) {
 
-    // Hide / Unhide product
-    card.querySelector(".btn-hide").onclick = async () => {
-      await fetch(`/api/products/${prod._id}`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ hidden: !prod.hidden })
-      });
-      location.reload();
-    };
+    productList.innerHTML = "";
 
-    // Edit Product (redirect)
-    card.querySelector(".btn-edit").onclick = () => {
-      window.location.href = `/edit-product.html?id=${prod._id}`;
-    };
+    if (!list.length) {
+      productList.innerHTML =
+        "<p style='opacity:.6; padding:20px;'>No products found.</p>";
+      return;
+    }
 
-    productList.appendChild(card);
+    list.forEach(prod => {
+
+      const card = document.createElement("div");
+      card.className = "prod-card";
+
+      if (prod.hidden) {
+        card.classList.add("hidden-card");
+      }
+
+      card.innerHTML = `
+        <img src="${prod.images?.[0] || prod.imageUrl}" class="prod-img">
+
+        <p class="prod-title">${prod.name}</p>
+        <p class="prod-meta">Price: ₹${prod.price}</p>
+        <p class="prod-meta">Stock: ${prod.quantity || 0}</p>
+
+        ${prod.quantity < 5 ? 
+          `<p class="low-stock">Low Stock</p>` 
+          : ""}
+
+        <div class="btn-row">
+          <button class="btn-small btn-stock">Update Stock</button>
+
+<button class="btn-small btn-hide">
+  ${prod.hidden ? "Unhide" : "Hide"}
+</button>
+
+<button class="btn-small btn-delete">Delete</button>
+        </div>
+      `;
+
+      /* ---------- BUTTON ACTIONS ---------- */
+
+      // Update Stock
+      card.querySelector(".btn-stock").onclick = async () => {
+        let q = prompt("Enter new stock quantity:", prod.quantity);
+        if (q === null) return;
+
+        await fetch(`/api/products/${prod._id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ quantity: Number(q) })
+        });
+
+        location.reload();
+      };
+
+      // Delete Product
+      card.querySelector(".btn-delete").onclick = async () => {
+        if (!confirm(`Delete "${prod.name}" permanently?`)) return;
+
+        await fetch(`/api/products/${prod._id}`, {
+          method: "DELETE"
+        });
+
+        location.reload();
+      };
+
+      // Hide / Unhide
+      card.querySelector(".btn-hide").onclick = async () => {
+        await fetch(`/api/products/${prod._id}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ hidden: !prod.hidden })
+        });
+
+        location.reload();
+      };
+
+      productList.appendChild(card);
+    });
+  }
+
+  /* ==============================
+     SEARCH (STORE ONLY)
+  ============================== */
+
+  /* ==============================
+   SMART PRODUCT SEARCH
+============================== */
+
+if (searchInput) {
+
+  // Converts different spellings/formats into
+  // one comparable search value.
+  function normalizeSearch(value) {
+    return String(value || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]/g, "");
+  }
+
+
+  searchInput.addEventListener("input", (e) => {
+
+    const searchValue = normalizeSearch(e.target.value);
+
+    // If search box is empty, show everything
+    if (!searchValue) {
+      updateStats(allProducts);
+      renderProducts(allProducts);
+      return;
+    }
+
+
+    const filtered = allProducts.filter((product) => {
+
+      const productName = normalizeSearch(product.name);
+
+      return productName.includes(searchValue);
+    });
+
+
+    updateStats(filtered);
+    renderProducts(filtered);
+
   });
 
-  // Add product
+}
+
+  /* ==============================
+     SORTING
+  ============================== */
+
+  if (sortSelect) {
+    sortSelect.addEventListener("change", (e) => {
+
+      let sorted = [...allProducts];
+
+      switch (e.target.value) {
+
+        case "priceLow":
+          sorted.sort((a, b) => a.price - b.price);
+          break;
+
+        case "priceHigh":
+          sorted.sort((a, b) => b.price - a.price);
+          break;
+
+        case "stockLow":
+          sorted.sort((a, b) =>
+            (a.quantity || 0) - (b.quantity || 0)
+          );
+          break;
+
+        default:
+          sorted.sort((a, b) =>
+            new Date(b.createdAt) - new Date(a.createdAt)
+          );
+      }
+
+      renderProducts(sorted);
+    });
+  }
+
+  /* ==============================
+     ADD PRODUCT BUTTON
+  ============================== */
+
   document.getElementById("addProductBtn").onclick = () => {
-    window.location.href = `/addproduct.html?storeId=${storeId}`;
+    window.location.href = "/addproduct.html";
   };
+
+  /* ==============================
+     DELETE STORE
+  ============================== */
+
+  const deleteStoreBtn = document.getElementById("deleteStoreBtn");
+
+  deleteStoreBtn?.addEventListener("click", async () => {
+
+    const confirmDelete = confirm(
+      "Remove Store?\n\nThis will permanently delete your store, all products, and all uploaded images. This action cannot be undone.\n\nContinue?"
+    );
+
+    if (!confirmDelete) return;
+
+    try {
+
+      const res = await fetch(`/api/store/${storeId}`, {
+        method: "DELETE"
+      });
+
+      const data = await res.json();
+
+      if (!data.ok) {
+        alert(data.message || "Failed to delete store.");
+        return;
+      }
+
+      alert("Store deleted successfully.");
+      localStorage.removeItem("storeId");
+      window.location.href = "/";
+
+    } catch (err) {
+      console.error("Delete store error:", err);
+      alert("Network error. Try again.");
+    }
+
+  });
 
 })();

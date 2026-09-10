@@ -180,165 +180,243 @@
   // Photo box click opens file dialog
   photoUploadBox.addEventListener('click', () => photoInput.click());
 
-  // Photo input change -> preview thumbnails
-  photoInput.addEventListener('change', () => {
+  // Map backend quality-check codes to a message a store owner understands
+  const FAILURE_MESSAGES = {
+    LOW_RESOLUTION: 'Resolution too low — use a clearer, higher-res photo.',
+    BLURRY: 'This photo looks blurry — hold steady and retake.',
+    BAD_LIGHTING: 'Too dark or too bright — retake in better lighting.',
+    PROCESSING_FAILED: "Couldn't process this photo right now — try again.",
+    PROCESSING_TIMEOUT: 'Processing took too long — try again or use a smaller photo.',
+    STORAGE_FAILED: "This photo passed quality checks but couldn't be saved — try again.",
+  };
+
+  // === Draft/slot state ===
+  // A "slot" is a photo position (0..N-1) fixed at first submission. Once a
+  // slot is accepted it's locked — it can't be re-uploaded or removed,
+  // because that image is already stored against this draft on the server.
+  let currentDraftId = null;
+  let slotState = []; // [{ index, filename, status: 'pending'|'accepted'|'failed', file, reason, message, suggestion }]
+
+  function renderSlots() {
     preview.innerHTML = '';
-    const files = Array.from(photoInput.files).slice(0, 6);
-    files.forEach((f, idx) => {
-      const url = URL.createObjectURL(f);
+    slotState.forEach((slot) => {
       const wrapper = document.createElement('div');
+      wrapper.className = 'preview-item';
       wrapper.style.position = 'relative';
+      wrapper.dataset.slotIndex = slot.index;
+
       const img = document.createElement('img');
-      img.src = url;
+      img.src = URL.createObjectURL(slot.file);
       img.className = 'preview-thumb';
       wrapper.appendChild(img);
-      const rem = document.createElement('div');
-      rem.className = 'preview-remove';
-      rem.innerHTML = '×';
-      rem.title = 'Remove';
-      rem.onclick = () => {
-        // remove from file input (rebuild input)
-        const list = Array.from(photoInput.files);
-        list.splice(idx,1);
-        const dataTran = new DataTransfer();
-        list.forEach(f2 => dataTran.items.add(f2));
-        photoInput.files = dataTran.files;
-        // update preview
-        photoInput.dispatchEvent(new Event('change'));
-      };
-      wrapper.appendChild(rem);
+
+      if (slot.status === 'accepted') {
+        wrapper.classList.add('preview-item-accepted');
+        const badge = document.createElement('div');
+        badge.className = 'preview-accepted-badge';
+        badge.textContent = '✓ Accepted';
+        wrapper.appendChild(badge);
+      } else if (slot.status === 'failed') {
+        wrapper.classList.add('preview-item-error');
+
+        const note = document.createElement('div');
+        note.className = 'preview-error-note';
+        const msg = slot.message || FAILURE_MESSAGES[slot.reason] || 'This photo did not pass our quality check.';
+        const sug = slot.suggestion ? `<div style="font-size:11px; margin-top:3px; color:#555; line-height:1.4;">${slot.suggestion}</div>` : '';
+        note.innerHTML = `<strong>${msg}</strong>${sug}`;
+        wrapper.appendChild(note);
+
+        const replaceBtn = document.createElement('button');
+        replaceBtn.type = 'button';
+        replaceBtn.className = 'preview-replace-btn';
+        replaceBtn.textContent = 'Replace photo';
+        replaceBtn.onclick = () => triggerReplace(slot.index);
+        wrapper.appendChild(replaceBtn);
+      } else {
+        // pending (not yet submitted, or removable before first submit)
+        if (!currentDraftId) {
+          const rem = document.createElement('div');
+          rem.className = 'preview-remove';
+          rem.innerHTML = '×';
+          rem.title = 'Remove';
+          rem.onclick = () => {
+            slotState = slotState.filter((s) => s.index !== slot.index);
+            slotState.forEach((s, i) => (s.index = i)); // re-index remaining pending slots
+            renderSlots();
+          };
+          wrapper.appendChild(rem);
+        }
+      }
+
       preview.appendChild(wrapper);
-    });
-  });
-
-  // ===== Image compressor: aims for < maxKB, resizes width to maxWidth, converts PNG to JPEG
-  async function compressImage(file, maxKB = 500, maxWidth = 1600) {
-    // if file is already small, return original
-    if (file.size / 1024 <= maxKB && file.type === 'image/jpeg') return file;
-    return new Promise((resolve, reject) => {
-      const reader = new FileReader();
-      reader.onload = (ev) => {
-        const img = new Image();
-        img.onload = async () => {
-          // resize if wider than maxWidth
-          const scale = img.width > maxWidth ? (maxWidth / img.width) : 1;
-          const w = Math.round(img.width * scale);
-          const h = Math.round(img.height * scale);
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-
-          let quality = 0.9;
-          async function attempt() {
-            canvas.toBlob(async (blob) => {
-              if (!blob) return reject('Compression failed');
-              // convert to jpeg if PNG
-              const blobType = 'image/jpeg';
-              // if blob already under limit, return
-              if (blob.size / 1024 <= maxKB || quality < 0.25) {
-                // ensure blob is jpeg
-                if (blob.type === blobType) return resolve(new File([blob], (file.name || 'img') , { type: blobType }));
-                // convert to jpeg by drawing onto canvas again and toBlob
-                const cvs = document.createElement('canvas');
-                cvs.width = w; cvs.height = h;
-                const ctx2 = cvs.getContext('2d');
-                const tempImg = new Image();
-                tempImg.onload = () => {
-                  ctx2.drawImage(tempImg,0,0,cvs.width,cvs.height);
-                  cvs.toBlob((b2) => {
-                    resolve(new File([b2], (file.name || 'img') , { type: blobType }));
-                  }, blobType, Math.max(0.5, quality));
-                };
-                tempImg.src = URL.createObjectURL(blob);
-                return;
-              } else {
-                quality -= 0.1;
-                // re-encode with lower quality
-                canvas.toBlob((nb) => {
-                  // replace blob for check in next iteration (we'll handle in attempt loop)
-                  // but easiest approach is loop via quality changes
-                }, 'image/jpeg', quality);
-                // call attempt again after slight delay for quality changed canvas -> toBlob
-                setTimeout(attempt, 60);
-              }
-            }, 'image/jpeg', quality);
-          }
-          attempt();
-        };
-        img.onerror = () => reject('Image load error');
-        img.src = ev.target.result;
-      };
-      reader.onerror = () => reject('File read error');
-      reader.readAsDataURL(file);
     });
   }
 
-  // upload compressed images + metadata to backend
+  // Hidden single-file input used to replace one failed slot
+  const replaceInput = document.createElement('input');
+  replaceInput.type = 'file';
+  replaceInput.accept = 'image/*';
+  replaceInput.style.display = 'none';
+  document.body.appendChild(replaceInput);
+  let replaceTargetIndex = null;
+
+  function triggerReplace(index) {
+    replaceTargetIndex = index;
+    replaceInput.value = '';
+    replaceInput.click();
+  }
+
+  replaceInput.addEventListener('change', () => {
+    if (replaceTargetIndex === null || !replaceInput.files[0]) return;
+    const slot = slotState.find((s) => s.index === replaceTargetIndex);
+    if (slot) {
+      slot.file = replaceInput.files[0];
+      slot.status = 'pending';
+      slot.reason = null;
+      slot.message = null;
+      slot.suggestion = null;
+    }
+    replaceTargetIndex = null;
+    renderSlots();
+  });
+
+ // =========================================================
+// ADD PRODUCT PHOTOS
+// Allows multiple photo selections up to 5 total.
+// Selecting more photos will NOT replace existing photos.
+// =========================================================
+photoInput.addEventListener('change', () => {
+  if (currentDraftId) return;
+
+  const selectedFiles = Array.from(photoInput.files || []);
+
+  if (!selectedFiles.length) return;
+
+  const remainingSlots = 5 - slotState.length;
+
+  if (remainingSlots <= 0) {
+    alert('You can upload a maximum of 5 photos per product.');
+    photoInput.value = '';
+    return;
+  }
+
+  const filesToAdd = selectedFiles.slice(0, remainingSlots);
+
+  if (selectedFiles.length > remainingSlots) {
+    alert(
+      `Only ${remainingSlots} more photo${
+        remainingSlots === 1 ? '' : 's'
+      } can be added. Maximum is 5 photos.`
+    );
+  }
+
+  filesToAdd.forEach((file) => {
+    slotState.push({
+      index: slotState.length,
+      filename: file.name,
+      status: 'pending',
+      file: file
+    });
+  });
+
+  // Reset the input so another batch can be selected.
+  photoInput.value = '';
+
+  renderSlots();
+});
+
+  // upload original images + metadata to backend
   saveBtn.addEventListener('click', async () => {
     try {
-      const category = categorySelect.value;
-      const name = garmentSearch.value.trim();
-      const fabric = fabricInput.value.trim();
-      const price = priceInput.value.trim();
-      const desc = descInput.value.trim();
-      const selectedSizes = Array.from(document.querySelectorAll('.size-chip.selected')).map(n => n.textContent);
+      const pendingSlots = slotState.filter((s) => s.status === 'pending' || s.status === 'failed');
 
-      if (!category || !name || !fabric || !price || !desc || selectedSizes.length === 0) {
-        alert('Please fill all required fields and select sizes');
-        return;
-      }
-      if (!photoInput.files || photoInput.files.length === 0) {
-        alert('Please add at least one product photo');
-        return;
+      if (!currentDraftId) {
+        // First submission — full metadata validation.
+        const category = categorySelect.value;
+        const name = garmentSearch.value.trim();
+        const fabric = fabricInput.value.trim();
+        const price = priceInput.value.trim();
+        const desc = descInput.value.trim();
+        const selectedSizes = Array.from(document.querySelectorAll('.size-chip.selected')).map(n => n.textContent);
+
+        if (!category || !name || !fabric || !price || !desc || selectedSizes.length === 0) {
+          alert('Please fill all required fields and select sizes');
+          return;
+        }
+        if (slotState.length === 0) {
+          alert('Please add at least one product photo');
+          return;
+        }
+
+        window.__locadoDraftMeta = { category, name, fabric, price, desc, selectedSizes }; // stashed for retry submits
+      } else {
+        // Retry — only images for currently-failed slots should exist.
+        if (pendingSlots.length === 0) {
+          alert('Nothing to retry — replace a failed photo first.');
+          return;
+        }
       }
 
-      // prepare formdata
       const fd = new FormData();
-      fd.append('storeId', localStorage.getItem('storeId') || '');
-      fd.append('name', name);
-      fd.append('category', category);
-      fd.append('price', price);
-      fd.append('fabric', fabric);
-      fd.append('desc', desc);
-      fd.append('sizes', JSON.stringify(selectedSizes));
-
-      // compress files sequentially (avoid huge memory spike)
-      const files = Array.from(photoInput.files).slice(0,6); // limit 6
-      for (let f of files) {
-        // compress
-        const compressed = await compressImage(f, 500, 1600).catch(e => {
-          console.warn('compress fail, using original', e);
-          return f;
-        });
-        // append (name preserved)
-        fd.append('images', compressed, compressed.name || f.name);
+      if (!currentDraftId) {
+        const meta = window.__locadoDraftMeta;
+        fd.append('storeId', localStorage.getItem('storeId') || '');
+        fd.append('name', meta.name);
+        fd.append('category', meta.category);
+        fd.append('price', meta.price);
+        fd.append('fabric', meta.fabric);
+        fd.append('desc', meta.desc);
+        fd.append('sizes', JSON.stringify(meta.selectedSizes));
+      } else {
+        fd.append('draftId', currentDraftId);
       }
 
-      // POST to backend
+      const slotIndexesToSend = pendingSlots.map((s) => s.index);
+      fd.append('slotIndexes', JSON.stringify(slotIndexesToSend));
+      pendingSlots.forEach((s) => fd.append('images', s.file, s.filename));
+
       saveBtn.disabled = true;
-      saveBtn.textContent = 'Uploading...';
+      saveBtn.textContent = currentDraftId ? 'Retrying...' : 'Uploading...';
 
       const res = await fetch('/api/upload-product', { method: 'POST', body: fd });
       const json = await res.json();
+
       if (json.ok) {
         alert('✅ Product added successfully');
         window.location.reload();
-      } else {
-        console.error('Upload response', json);
-        alert('Upload failed: ' + (json.message || 'Server error'));
-        saveBtn.disabled = false;
-        saveBtn.textContent = 'Save Product';
+        return;
       }
+
+      if (json.draftId) currentDraftId = json.draftId;
+
+      if (Array.isArray(json.slots) && json.slots.length > 0) {
+        // Merge server slot statuses back into local state (preserves the
+        // locally-held File objects, which the server response can't carry).
+        json.slots.forEach((serverSlot) => {
+          const local = slotState.find((s) => s.index === serverSlot.index);
+          if (local) {
+            local.status = serverSlot.status;
+            local.reason = serverSlot.reason;
+            local.message = serverSlot.message;
+            local.suggestion = serverSlot.suggestion;
+          }
+        });
+        renderSlots();
+        saveBtn.textContent = 'Retry Failed Photos';
+      } else {
+        alert('Upload failed: ' + (json.message || 'Server error'));
+        saveBtn.textContent = currentDraftId ? 'Retry Failed Photos' : 'Save Product';
+      }
+
+      saveBtn.disabled = false;
+
     } catch (err) {
       console.error(err);
-      alert('Network or compression error. Check console.');
+      alert('Network or connection error. Check console.');
       saveBtn.disabled = false;
-      saveBtn.textContent = 'Save Product';
+      saveBtn.textContent = currentDraftId ? 'Retry Failed Photos' : 'Save Product';
     }
   });
-
 
   // Initial build: populate nothing, but ensure sizes default
   buildAllSizes();

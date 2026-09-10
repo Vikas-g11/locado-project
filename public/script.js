@@ -105,7 +105,8 @@ document.addEventListener("DOMContentLoaded", () => {
         localStorage.setItem("storeId", data.storeId);
         alert(data.created ? "Store created successfully" : "Store already exists. Opening...");
         hideModal();
-        window.location.href = "/add-product";
+        window.location.href =
+        `/store-dashboard.html?storeId=${encodeURIComponent(data.storeId)}`;
         return;
       }
       alert(data.message || "Failed to create store");
@@ -133,9 +134,12 @@ document.addEventListener("DOMContentLoaded", () => {
       });
       const data = await res.json();
       if (data.ok) {
-        localStorage.setItem("storeId", data.storeId);
-        window.location.href = "/add-product";
-      } else {
+  localStorage.setItem("storeId", data.storeId);
+
+  // Open the existing store's dashboard
+  window.location.href =
+    `/store-dashboard.html?storeId=${encodeURIComponent(data.storeId)}`;
+} else {
         storeLoginMsg.style.display = "block";
         storeLoginMsg.textContent = data.message || "Invalid credentials";
       }
@@ -145,4 +149,53 @@ document.addEventListener("DOMContentLoaded", () => {
       storeLoginMsg.textContent = "Network error.";
     }
   });
+});
+// LOGOUT FIX
+document.addEventListener("DOMContentLoaded", () => {
+  const logoutBtn = document.getElementById("logoutBtn");
+
+  if (!logoutBtn) {
+    console.log("logoutBtn not found");
+    return;
+  }
+
+  logoutBtn.addEventListener("click", () => {
+    // clear login session
+    localStorage.removeItem("userId");
+    localStorage.removeItem("storeId");
+    localStorage.removeItem("userLat");
+    localStorage.removeItem("userLon");
+
+    alert("Logged out successfully!");
+    window.location.href = "/";
+  });
+
+  console.log("Logout button ready");
+});
+// ============================
+// SEARCH FUNCTIONALITY
+// ============================
+
+document.addEventListener("DOMContentLoaded", () => {
+
+  const searchInput = document.getElementById("searchInput");
+  const searchBtn = document.getElementById("searchBtn");
+
+  if (!searchInput || !searchBtn) return;
+
+  function performSearch() {
+    const query = searchInput.value.trim();
+    if (!query) return;
+    window.location.href = `/search.html?q=${encodeURIComponent(query)}`;
+  }
+
+  searchBtn.addEventListener("click", performSearch);
+
+  searchInput.addEventListener("keydown", (e) => {
+    if (e.key === "Enter") {
+      e.preventDefault();
+      performSearch();
+    }
+  });
+
 });

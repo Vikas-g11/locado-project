@@ -30,45 +30,7 @@
     </div>
   </div>
 
-<script>
-document.getElementById("loginForm").addEventListener("submit", async (e) => {
-  e.preventDefault();
-
-  const email = document.getElementById("loginEmail").value.trim();
-  const password = document.getElementById("loginPassword").value.trim();
-  const msg = document.getElementById("loginMsg");
-  msg.textContent = "";
-
-  try {
-    const res = await fetch("/api/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ email, password })
-    });
-
-    const data = await res.json();
-
-    if (!res.ok || !data.ok) {
-      msg.textContent = data.message || data.msg || "Invalid credentials";
-      return;
-    }
-
-    localStorage.setItem("userId", data.userId);
-    if (data.role) localStorage.setItem("role", data.role);
-
-    window.location.href = "/";
-  } catch (err) {
-    console.error(err);
-    msg.textContent = "Network error. Try again.";
-  }
-});
-</script>
-<div id="popup" 
-  style="display:none; position:fixed; top:50%; left:50%;
-  transform:translate(-50%,-50%); background:white; padding:20px;
-  border-radius:10px; box-shadow:0 0 20px rgba(0,0,0,0.3);
-  font-size:18px; z-index:9999; text-align:center;">
-  Login Successful! 🎉
-</div>
+  <!-- ✅ IMPORTANT: use external JS only -->
+  <script src="/login.js"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@ function getProductImage(p) {
     (p.images && p.images[0]) ||
     p.imageUrl ||
     p.image ||
-    "/placeholder.png"
+    "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MDAgNTAwIj48cmVjdCB3aWR0aD0iNDAwIiBoZWlnaHQ9IjUwMCIgZmlsbD0iI0YzRjRGNiIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDIwMCwyMzApIiBmaWxsPSIjRDFENURCIj48cGF0aCBkPSJNLTQwIC01MCBoODAgYTEwIDEwIDAgMCAxIDEwIDEwIHY3MCBhMTAgMTAgMCAwIDEgLTEwIDEwIGgtODAgYTEwIDEwIDAgMCAxIC0xMCAtMTAgdi03MCBhMTAgMTAgMCAwIDEgMTAgLTEwIHoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI0QxRDVEQiIgc3Ryb2tlLXdpZHRoPSI2Ii8+PGNpcmNsZSBjeD0iLTE4IiBjeT0iLTI1IiByPSI4Ii8+PHBhdGggZD0iTS00MCAyMCBsMjUgLTI1IDE1IDE1IDI1IC0zMCAyNSAzMCB2MjAgaC05MCB6Ii8+PC9nPjx0ZXh0IHg9IjIwMCIgeT0iMzMwIiBmb250LWZhbWlseT0iQXJpYWwsIHNhbnMtc2VyaWYiIGZvbnQtc2l6ZT0iMTYiIGZpbGw9IiM5Q0EzQUYiIHRleHQtYW5jaG9yPSJtaWRkbGUiPkltYWdlIHVuYXZhaWxhYmxlPC90ZXh0Pjwvc3ZnPg=="
   );
 }
 
@@ -97,6 +97,35 @@ const findBtn = document.getElementById("findBtn");
 const storeContainer = document.getElementById("storeContainer");
 const locationNotice = document.getElementById("locationNotice");
 
+const CATEGORY_LABELS = {
+  "": "stores",
+  all: "stores",
+  men: "Men's Wear",
+  women: "Women's Wear",
+  kids: "Kids Wear",
+  winter: "Winter Wear",
+  accessories: "Accessories",
+};
+
+function renderEmptyState(categoryValue) {
+  const label = CATEGORY_LABELS[categoryValue] ?? "stores";
+  const message =
+    categoryValue && categoryValue !== "all"
+      ? `No ${label} stores found near your location.`
+      : "No stores found near your location.";
+
+  storeContainer.innerHTML = `
+    <div class="empty-state">
+      <svg class="empty-state-icon" viewBox="0 0 24 24" width="48" height="48" fill="none" aria-hidden="true">
+        <path d="M4 9.5 12 4l8 5.5V19a1 1 0 0 1-1 1h-4v-6H9v6H5a1 1 0 0 1-1-1V9.5Z"
+          stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M9.5 12h5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <p class="empty-state-text">${message}</p>
+    </div>
+  `;
+}
+
 function renderStoreCard(store) {
   const a = document.createElement("a");
   a.className = "store-card";
@@ -125,7 +154,7 @@ async function loadNearbyStores(lat, lon) {
     storeContainer.innerHTML = "";
 
     if (!stores.length) {
-      storeContainer.innerHTML = "<p>No nearby stores found.</p>";
+      renderEmptyState("");
       return;
     }
 
@@ -159,3 +188,57 @@ if (findBtn) {
     );
   });
 }
+// ---------------- CATEGORY BUTTONS LOGIC ----------------
+document.addEventListener("DOMContentLoaded", () => {
+  const catButtons = document.querySelectorAll(".cat-box[data-category]");
+  if (!catButtons.length) return;
+
+  catButtons.forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const category = btn.dataset.category;
+
+      // highlight active
+      catButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      // must use saved location (your location.js already saves it)
+      const lat = localStorage.getItem("userLat");
+      const lon = localStorage.getItem("userLon");
+
+      if (!lat || !lon) {
+        alert("📍 Please allow location access first.");
+        return;
+      }
+
+      // load stores based on location + category
+      try {
+        const label = CATEGORY_LABELS[category] ?? "stores";
+        locationNotice.textContent = `📍 Showing ${label} near you...`;
+        storeContainer.innerHTML = "<p>Loading stores...</p>";
+
+        let url = `/api/stores?lat=${encodeURIComponent(lat)}&lon=${encodeURIComponent(lon)}`;
+        if (category) {
+          url += `&category=${encodeURIComponent(category)}`;
+        }
+
+        const res = await fetch(url);
+        const data = await res.json();
+        const stores = data.stores || [];
+
+        storeContainer.innerHTML = "";
+
+        if (!stores.length) {
+          renderEmptyState(category);
+          return;
+        }
+
+        stores.forEach((s) => {
+          storeContainer.appendChild(renderStoreCard(s));
+        });
+      } catch (err) {
+        console.error("category filter error:", err);
+        storeContainer.innerHTML = "<p>Failed to load stores.</p>";
+      }
+    });
+  });
+});

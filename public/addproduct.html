@@ -2,32 +2,87 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+
   <title>Add Product — LOCADO</title>
 
-  <!-- Main styles -->
   <link rel="stylesheet" href="addproduct.css" />
 
-  <!-- garments-data.js must be loaded before addproduct.js -->
+  <!-- Keep these in this order -->
   <script src="garments-data.js" defer></script>
   <script src="addproduct.js" defer></script>
 </head>
+
 <body>
 
+  <!-- =========================
+       HEADER
+  ========================== -->
   <header class="topbar">
     <div class="topbar-inner">
-      <h1 class="brand">Add New Product</h1>
+
+      <div class="topbar-left">
+        <a href="/store-dashboard.html" class="back-link" aria-label="Back to store dashboard">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"></path>
+          </svg>
+          <span>Store Dashboard</span>
+        </a>
+      </div>
+
+      <div class="topbar-title">
+        <span class="eyebrow">STORE MANAGEMENT</span>
+        <h1>Add Product</h1>
+      </div>
+
+      <div class="topbar-spacer"></div>
+
     </div>
   </header>
 
+
+  <!-- =========================
+       MAIN
+  ========================== -->
   <main class="container">
+
+    <div class="page-intro">
+      <div>
+        <span class="page-kicker">PRODUCT LISTING</span>
+        <h2>Add a product to your store</h2>
+        <p>
+          Enter the product details and add clear photos for customers.
+        </p>
+      </div>
+    </div>
+
+
+    <!-- =========================
+         PRODUCT BASICS
+    ========================== -->
     <section class="card">
-      <!-- Category + garment -->
-      <div class="row">
-        <div class="col">
-          <label class="label">Select Category *</label>
+
+      <div class="section-heading">
+        <div class="section-number">01</div>
+
+        <div>
+          <h3>Product basics</h3>
+          <p>Choose the category and garment type.</p>
+        </div>
+      </div>
+
+
+      <div class="form-grid">
+
+        <!-- CATEGORY -->
+        <div class="field-group">
+          <label class="label" for="categorySelect">
+            Category
+            <span class="required">*</span>
+          </label>
+
           <select id="categorySelect" class="field">
-            <option value="">-- Choose Category --</option>
+            <option value="">Choose category</option>
             <option value="men">Men</option>
             <option value="women">Women</option>
             <option value="kids_boys">Boys</option>
@@ -36,64 +91,310 @@
           </select>
         </div>
 
-        <div class="col">
-          <label class="label">Select Garment *</label>
-          <input id="garmentSearch" class="field" type="text" placeholder="Search garment..." autocomplete="off" />
-          <div id="garmentList" class="dropdown"></div>
-          <button id="addNewGarmentBtn" class="btn small hidden">Add "<span id="newGarmentName"></span>"</button>
-        </div>
-      </div>
-    </section>
 
-    <section class="card">
-      <!-- Sizes -->
-      <label class="label">Sizes Available *</label>
-      <div class="sizes-panel">
-        <label class="checkbox-inline"><input id="sizeAll" type="checkbox" /> All Sizes Available</label>
-        <div id="sizesList" class="sizes-list" aria-live="polite"></div>
-      </div>
-    </section>
+        <!-- GARMENT -->
+        <div class="field-group garment-field">
 
-    <section class="card">
-      <!-- Fabric / Price / Desc -->
-      <div class="row">
-        <div class="col">
-          <label class="label">Fabric *</label>
-          <input id="fabricInput" class="field" placeholder="Eg: Cotton, Polyester, Silk" />
-        </div>
-        <div class="col small-col">
-          <label class="label">Price (₹) *</label>
-          <input id="priceInput" class="field" type="number" min="0" placeholder="Enter price" />
-        </div>
-      </div>
+          <label class="label" for="garmentSearch">
+            Garment name
+            <span class="required">*</span>
+          </label>
 
-      <label class="label">Description *</label>
-      <textarea id="descInput" class="field" rows="4" placeholder="Add material, fit, wash care..."></textarea>
-    </section>
+          <div class="input-with-icon">
 
-    <section class="card">
-      <!-- Photos -->
-      <label class="label">Product Photos * <small class="muted">(mobile: choose camera or gallery)</small></label>
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="11" cy="11" r="6.5"></circle>
+              <path d="M16 16l4 4"></path>
+            </svg>
 
-      <div class="photos-row">
-        <div id="photoUploadBox" class="upload-box" title="Click to add photos">
-          <div class="upload-inner">
-            <div class="camera-ico">📷</div>
-            <div class="upload-text">Tap to upload / take photo</div>
-            <div class="upload-hint">Max 6 images — compressed before upload</div>
+            <input
+              id="garmentSearch"
+              class="field"
+              type="text"
+              placeholder="Search or enter garment name"
+              autocomplete="off"
+            />
+
           </div>
+
+          <div id="garmentList" class="dropdown"></div>
+
+          <button
+            id="addNewGarmentBtn"
+            class="new-garment-btn hidden"
+            type="button"
+          >
+            <span class="plus-icon">+</span>
+            Add "<span id="newGarmentName"></span>" as a new garment
+          </button>
+
+          <p class="field-help">
+            Don't see the garment? Enter its exact name and add it.
+          </p>
+
         </div>
 
-        <input id="photoInput" type="file" accept="image/*" capture="environment" multiple style="display:none" />
-
-        <div id="preview" class="preview-grid" aria-live="polite"></div>
       </div>
+
     </section>
 
-    <section class="card actions">
-      <button id="saveBtn" class="btn primary">Save Product</button>
+
+    <!-- =========================
+         SIZES
+    ========================== -->
+    <section class="card">
+
+      <div class="section-heading">
+        <div class="section-number">02</div>
+
+        <div>
+          <h3>Available sizes</h3>
+          <p>Choose the sizes customers can buy.</p>
+        </div>
+      </div>
+
+
+      <div class="size-panel">
+
+        <div class="size-toolbar">
+
+          <label class="select-all">
+            <input id="sizeAll" type="checkbox" />
+            <span class="custom-checkbox"></span>
+            <span>All sizes available</span>
+          </label>
+
+          <span class="size-hint">
+            Select one or more
+          </span>
+
+        </div>
+
+
+        <div
+          id="sizesList"
+          class="sizes-list"
+          aria-live="polite"
+        ></div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         PRODUCT DETAILS
+    ========================== -->
+    <section class="card">
+
+      <div class="section-heading">
+        <div class="section-number">03</div>
+
+        <div>
+          <h3>Product details</h3>
+          <p>Give customers the information they need.</p>
+        </div>
+      </div>
+
+
+      <div class="form-grid details-grid">
+
+        <!-- FABRIC -->
+        <div class="field-group">
+
+          <label class="label" for="fabricInput">
+            Fabric
+            <span class="required">*</span>
+          </label>
+
+          <input
+            id="fabricInput"
+            class="field"
+            type="text"
+            placeholder="e.g. Cotton, Silk, Linen"
+            autocomplete="off"
+          />
+
+        </div>
+
+
+        <!-- PRICE -->
+        <div class="field-group price-field">
+
+          <label class="label" for="priceInput">
+            Price
+            <span class="required">*</span>
+          </label>
+
+          <div class="price-input-wrap">
+            <span class="currency">₹</span>
+
+            <input
+              id="priceInput"
+              class="field price-input"
+              type="number"
+              min="0"
+              placeholder="0"
+              inputmode="decimal"
+            />
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- DESCRIPTION -->
+      <div class="field-group description-group">
+
+        <div class="label-row">
+          <label class="label" for="descInput">
+            Description
+            <span class="required">*</span>
+          </label>
+
+          <span class="optional-note">
+            Keep it clear and useful
+          </span>
+        </div>
+
+        <textarea
+          id="descInput"
+          class="field textarea"
+          rows="4"
+          placeholder="Mention material, fit, colour, wash care or anything customers should know..."
+        ></textarea>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         PHOTOS
+    ========================== -->
+    <section class="card">
+
+      <div class="section-heading">
+        <div class="section-number">04</div>
+
+        <div>
+          <h3>Product photos</h3>
+          <p>Clear photos help customers understand the product.</p>
+        </div>
+      </div>
+
+
+      <div class="photo-section">
+
+        <div class="photo-header">
+
+          <div>
+            <span class="photo-title">
+              Add product images
+              <span class="required">*</span>
+            </span>
+
+            <p class="photo-subtitle">
+              Add up to 5 clear photos. You can use your camera or gallery.
+            </p>
+          </div>
+
+          <span class="photo-limit">Up to 5</span>
+
+        </div>
+
+
+        <div class="photos-row">
+
+          <!-- UPLOAD -->
+          <button
+            id="photoUploadBox"
+            class="upload-box"
+            type="button"
+            title="Add product photos"
+          >
+
+            <div class="upload-icon">
+
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 16V4"></path>
+                <path d="M7 9l5-5 5 5"></path>
+                <path d="M5 14v4a2 2 0 002 2h10a2 2 0 002-2v-4"></path>
+              </svg>
+
+            </div>
+
+            <span class="upload-title">
+              Add photos
+            </span>
+
+            <span class="upload-subtitle">
+              Camera or gallery
+            </span>
+
+          </button>
+
+
+          <input
+            id="photoInput"
+            type="file"
+            accept="image/*"
+            capture="environment"
+            multiple
+            hidden
+          />
+
+
+          <!-- PREVIEWS -->
+          <div
+            id="preview"
+            class="preview-grid"
+            aria-live="polite"
+          ></div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================
+         SAVE
+    ========================== -->
+    <section class="submit-section">
+
+      <div class="submit-note">
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9"></circle>
+          <path d="M12 11v5"></path>
+          <circle cx="12" cy="8" r=".7" fill="currentColor" stroke="none"></circle>
+        </svg>
+
+        <span>
+          Your product will be checked before it is added to your store.
+        </span>
+
+      </div>
+
+      <button
+        id="saveBtn"
+        class="save-btn"
+        type="button"
+      >
+        <span>Save Product</span>
+
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M5 12h13"></path>
+          <path d="M13 6l6 6-6 6"></path>
+        </svg>
+      </button>
+
     </section>
   </main>
 
 </body>
+
 </html>

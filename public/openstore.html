@@ -10,84 +10,81 @@
   <div class="container" style="max-width:720px;margin:40px auto;">
     <h2>Open your Store</h2>
 
-    <form id="openStoreForm" autocomplete="off">
+    <form id="openStoreForm" autocomplete="on">
       <input id="openEmail" type="email" required placeholder="Store email" />
       <input id="openPassword" type="password" required placeholder="Password" />
-      <!-- IMPORTANT: type="button" so pressing it doesn't try to submit the form twice -->
-      <button id="openStoreBtn" type="button" class="btn-create disabled" disabled>Open Store</button>
+
+      <button id="openStoreBtn" type="button" class="btn-create disabled" disabled>
+  Open Store
+</button>
+
+
       <p id="openError" style="color:#d9534f; font-size:14px; margin-top:8px;"></p>
     </form>
   </div>
 
   <script>
     (function () {
-      // for debugging: open browser console (F12) and check logs
       console.log("openstore.html script loaded");
 
-      // --- Prefill email coming from other pages (if any) ---
-      try {
-        const params = new URLSearchParams(location.search);
-        const pre = params.get("email");
-        if (pre) {
-          document.getElementById("openEmail").value = decodeURIComponent(pre);
-          console.log("prefilled email:", decodeURIComponent(pre));
-        }
-      } catch (err) {
-        console.warn("prefill email failed", err);
-      }
-
-      // --- DOM elements ---
       const form = document.getElementById("openStoreForm");
       const emailInput = document.getElementById("openEmail");
       const passInput = document.getElementById("openPassword");
       const btn = document.getElementById("openStoreBtn");
       const msg = document.getElementById("openError");
 
-      // --- helper to show error/message ---
       function showMsg(text) {
         msg.textContent = text || "";
       }
 
-      // --- Enable/Disable Open Store Button ---
       function validateInputs() {
-        showMsg(""); // clear old errors
-        const ok = emailInput.value.trim() !== "" && passInput.value.trim() !== "";
-        btn.disabled = !ok;
-        btn.classList.toggle("disabled", !ok);
-      }
+  const ok =
+    emailInput.value.trim() !== "" &&
+    passInput.value.trim() !== "";
 
-      // run on load (important when email was prefixed)
-      validateInputs();
+  btn.disabled = !ok;
 
-      emailInput.addEventListener("input", validateInputs);
-      passInput.addEventListener("input", validateInputs);
+  if (ok) {
+    btn.classList.remove("disabled");
+    btn.classList.remove("disabled-btn");
+  } else {
+    btn.classList.add("disabled");
+    btn.classList.add("disabled-btn");
+  }
+}
+setTimeout(validateInputs, 300);
+setTimeout(validateInputs, 1000);
 
-      // Handle pressing Enter inside the form (submit)
+
+
+      // 🔥 Run validation always (for autofill also)
+      ["input", "change", "keyup"].forEach(evt => {
+        emailInput.addEventListener(evt, validateInputs);
+        passInput.addEventListener(evt, validateInputs);
+      });
+
+      // Autofill fix
+      window.addEventListener("load", () => {
+        setTimeout(validateInputs, 200);
+      });
+
+      setTimeout(validateInputs, 500);
+
       form.addEventListener("submit", async (e) => {
-        // prevent default navigation and funnel to same handler
         e.preventDefault();
-        // call the same logic as button click
-        await handleOpenStore();
-      });
-
-      // click handler
-      btn.addEventListener("click", async (e) => {
-        e.preventDefault();
-        await handleOpenStore();
-      });
-
-      async function handleOpenStore() {
         showMsg("");
+
         const email = emailInput.value.trim();
         const password = passInput.value.trim();
 
+        validateInputs();
         if (!email || !password) {
           showMsg("Please enter email and password.");
           return;
         }
 
-        // debug
-        console.log("Open-store attempt", { email });
+        btn.disabled = true;
+        btn.textContent = "Opening...";
 
         try {
           const res = await fetch("/api/open-store", {
@@ -96,35 +93,34 @@
             body: JSON.stringify({ email, password })
           });
 
-          let data;
-          try { data = await res.json(); } catch (err) { data = {}; console.error("invalid json response", err); }
+          const data = await res.json().catch(() => ({}));
 
           console.log("/api/open-store response", res.status, data);
 
-          if (!res.ok) {
-            // backend often returns 401 with { ok: false, message: ... }
+          if (!res.ok || !data.ok) {
             showMsg(data.message || "Login failed. Check credentials.");
+            btn.disabled = false;
+            btn.textContent = "Open Store";
+            validateInputs();
             return;
           }
 
-          // backend returns { ok: true, storeId: "..." }
-          if (!data.ok) {
-            showMsg(data.message || "Wrong credentials. Try again!");
-            return;
-          }
-
-          // Success -> save storeId and redirect to add-product (same path used by server)
           localStorage.setItem("storeId", data.storeId);
-          // use canonical path used throughout project
-          window.location.href = `/add-product?storeId=${encodeURIComponent(data.storeId)}`;
+
+          // ✅ go to dashboard (NOT add-product)
+          window.location.href = `/store-dashboard.html?storeId=${encodeURIComponent(data.storeId)}`;
+
         } catch (err) {
           console.error("network/open-store error:", err);
           showMsg("Network error. Try again.");
+          btn.disabled = false;
+          btn.textContent = "Open Store";
+          validateInputs();
         }
-      }
+      });
 
-      // final debug
-      console.log("openstore.js ready");
+      validateInputs();
+      console.log("openstore ready");
     })();
   </script>
 </body>

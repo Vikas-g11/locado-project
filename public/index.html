@@ -6,278 +6,874 @@
   <meta http-equiv="X-UA-Compatible" content="IE=edge" />
   <meta name="HandheldFriendly" content="true" />
 
-  <title>LOCADO — Local Stores, Smarter Shopping</title>
+  <title>ASHVIDHA— Local Stores, Smarter Shopping</title>
 
-  <script>
-    const logged = localStorage.getItem("userId");
-    if (!logged) {
-      window.location.replace("/login.html");
-    }
-  </script>
+  
+
+
+
+
+
 
   <link rel="stylesheet" href="style.css" />
   <link rel="stylesheet" href="setupstore.css" />
 </head>
 
 <body>
- 
-  <!-- ========== NAVBAR ========== -->
-  <header class="nav-wrap">
+
+<header class="nav-wrap">
+  <div class="nav-container">
+
+    <!-- ASHVIDHA BRAND -->
     <div class="nav-left">
       <a class="brand" href="/">
-        <img src="logo.png" class="brand-logo" alt="LOCADO" />
+        <img
+          src="logo.png"
+          class="brand-logo"
+          alt="ASHVIDHA"
+        />
+
         <div class="brand-text">
-          <span class="brand-title">LOCADO</span>
-          <small class="brand-sub">Local Stores, Smarter Shopping</small>
+          <span class="brand-name">ASHVIDHA</span>
+          <small class="brand-sub">
+            What you need, is right around the corner
+          </small>
         </div>
       </a>
     </div>
 
+    <!-- SEARCH -->
     <div class="nav-center">
-      <!-- SEARCH BAR -->
       <form class="search-form" onsubmit="return false;">
-        <input 
-          type="text" 
-          id="searchInput" 
-          class="search-input" 
-          placeholder="Search clothes, stores..."
-        />
-        <button type="button" id="searchBtn" class="search-btn">🔍</button>
+        <div class="search-group">
+
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Search clothes, stores..."
+            autocomplete="off"
+          />
+
+          <button
+            type="button"
+            id="searchBtn"
+            class="search-btn"
+            aria-label="Search"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              width="18"
+              height="18"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <circle cx="11" cy="11" r="7"></circle>
+              <path d="m20 20-4-4"></path>
+            </svg>
+          </button>
+
+        </div>
       </form>
     </div>
 
+    <!-- PROFILE -->
     <div class="nav-right">
-      <button id="setupBtn" class="btn-primary">Setup Store</button>
-
       <div class="profile-wrapper">
-        <button id="profileBtn" class="profile-btn">
-          <svg width="30" height="30" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="7" r="4" stroke="#ffffff" stroke-width="2" />
-            <path d="M4 20c0-4 3-7 8-7s8 3 8 7" stroke="#ffffff" stroke-width="2" stroke-linecap="round" />
+
+        <button
+          id="profileBtn"
+          class="profile-btn"
+          aria-label="Account"
+        >
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <circle cx="12" cy="7" r="4"></circle>
+            <path d="M4 20c0-4 3-7 8-7s8 3 8 7"></path>
           </svg>
         </button>
 
-        <div id="accountDropdown" class="account-dropdown hidden">
-          <div class="acc-header">
-            <img id="accAvatar" src="user-icon.png" alt="User" />
-            <div>
-              <p id="accName">Loading...</p>
-              <small id="accEmail"></small>
-            </div>
-          </div>
+        <div
+  id="accountDropdown"
+  class="account-dropdown hidden"
+>
 
-          <div class="acc-links">
-            <a href="/account.html">My Account</a>
-            <a>Wishlist</a>
-            <a>Saved Stores</a>
-            <a>Help & Support</a>
-            <a id="logoutBtn" class="logout">Logout</a>
-          </div>
-        </div>
+  <!-- USER HEADER -->
+
+  <div class="acc-header">
+
+    <div class="acc-avatar-wrap">
+
+      <div
+        id="accAvatar"
+        class="acc-avatar"
+        aria-hidden="true"
+      >
+        <svg
+          viewBox="0 0 24 24"
+          aria-hidden="true"
+        >
+          <circle
+            cx="12"
+            cy="8"
+            r="3.5"
+          ></circle>
+
+          <path
+            d="M5 20c.8-4 3.1-6 7-6s6.2 2 7 6"
+          ></path>
+        </svg>
+      </div>
+
+    </div>
+
+
+    <div class="acc-user-info">
+
+      <p id="accName">
+        User
+      </p>
+
+      <small id="accEmail">
+        Account
+      </small>
+
+    </div>
+
+  </div>
+
+
+  <!-- ACCOUNT LINKS -->
+
+  <nav class="acc-links">
+
+    <a
+      href="/account.html"
+      class="acc-link"
+    >
+      My Account
+    </a>
+
+
+    <a
+      href="/help.html"
+      class="acc-link"
+    >
+      Help &amp; Support
+    </a>
+
+
+    <hr />
+
+
+    <button
+      id="logoutBtn"
+      class="logout"
+      type="button"
+    >
+      Logout
+    </button>
+
+  </nav>
+
+</div>
+
       </div>
     </div>
-  </header>
 
-  <!-- ========== MAIN CONTENT ========== -->
+  </div>
+</header>
+
   <main>
-
-    <!-- SEARCH RESULTS SECTION (hidden by default) -->
     <section class="products-section" id="searchSection" style="display:none;">
-      <h2>Search Results</h2>
-      <div id="productResults" class="products-grid"></div>
+      <div class="container">
+        <h2 class="section-title">Search Results</h2>
+        <div id="productResults" class="products-grid"></div>
+      </div>
     </section>
 
-    <!-- HERO SECTION -->
-<!-- HERO SECTION -->
-<section class="hero-blend">
-  <div class="hero-overlay"></div>
+    <section class="hero-pro">
+  <div class="hero-pro-inner container">
 
-  <div class="hero-content">
-    <span class="hero-tag">Curated • Trusted • Local</span>
+    <!-- HERO CONTENT -->
+    <div class="hero-pro-left">
 
-    <h1>
-      Your Local Fashion,<br />
-      Delivered Smarter
-    </h1>
+      <div class="hero-mini-label">
+        DISCOVER LOCAL STORES
+      </div>
 
-    <p>
-      Discover verified local stores, curated outfits and premium collections —
-      all near you.
-    </p>
+      <h1 class="hero-title">
+        Find what you need
+        <span>from stores near you.</span>
+      </h1>
 
-    <button id="findBtnHero" class="hero-btn">
-      Find Nearby Stores
-    </button>
+      <div class="hero-cta-row">
+
+        <button
+          id="findBtnHero"
+          class="hero-cta primary"
+          type="button"
+        >
+          Find Stores Near you
+        </button>
+
+        <button
+          id="browseBtnHero"
+          class="hero-cta secondary"
+          type="button"
+        >
+          Browse Products
+        </button>
+
+      </div>
+
+    </div>
+
+    <!-- SMALL HERO VISUAL -->
+    <div class="hero-pro-right">
+
+      <div class="hero-visual-card">
+
+    <div class="hero-visual-card">
+
+    <div class="hero-slider">
+
+        <div class="hero-slide">
+            <img src="hero-1.png" alt="ASHVIDHA local shopping">
+        </div>
+
+        <div class="hero-slide">
+            <img src="hero-2.png" alt="ASHVIDHA local shopping">
+        </div>
+
+        <div class="hero-slide">
+            <img src="hero-3.png" alt="ASHVIDHA local shopping">
+        </div>
+
+        <div class="hero-slide">
+            <img src="hero-4.png" alt="ASHVIDHA local shopping">
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+    </div>
+
   </div>
 </section>
 
-    <!-- QUICK CATEGORIES -->
-    <section class="categories">
-      <h2>Shop by Category</h2>
-      <div class="cat-grid">
-        <div class="cat-box">T-Shirts</div>
-        <div class="cat-box">Women Wear</div>
-        <div class="cat-box">Men Wear</div>
-        <div class="cat-box">Kids Wear</div>
-        <div class="cat-box">Winter Wear</div>
-        <div class="cat-box">Accessories</div>
-      </div>
-    </section>
+    <section class="categories container">
 
-    <!-- INFO STRIP (location status) -->
-    <section class="info-strip full-width-section">
-      <div id="locationNotice">📍 Detecting your location...</div>
-    </section>
-
-    <!-- NEARBY STORES -->
-    <section class="stores-section" id="storesSection">
-      <h2>Nearby Stores</h2>
-      <div id="storeContainer" class="store-grid"></div>
-    </section>
-
-  </main>
-
-  <!-- ========== SETUP STORE MODAL ========== -->
-  <div id="setupModal" class="modal" style="display:none;">
-    <div class="modal-overlay" id="modalOverlay"></div>
-    <div class="modal-card">
-      <button class="modal-close" id="modalClose">&times;</button>
-
-      <h3 id="modalTitle">Setup Your Store</h3>
-      <p class="muted">Choose whether you have an account or need to register.</p>
-
-      <div class="account-choice">
-        <label><input type="radio" name="acctStatus" value="have" checked> I have an account</label>
-        <label><input type="radio" name="acctStatus" value="dont"> I don't have an account</label>
-      </div>
-
-      <div id="haveAccountSection" class="acct-section">
-        <p class="muted small">If you already have an account, enter email.</p>
-        <input id="storeLoginEmail" type="email" placeholder="Store Email" />
-        <input id="storeLoginPassword" type="password" placeholder="Password" />
-        <button id="openStoreBtn" class="disabled-btn">Open Store</button>
-        <p id="storeLoginMsg" style="color:red;display:none;"></p>
-      </div>
-
-      <form id="storeForm" class="acct-section hidden">
-        <label>Owner Name <span class="required">*</span>
-          <input id="ownerNameModal" required type="text" />
-        </label>
-
-        <label>Store Name <span class="required">*</span>
-          <input id="storeNameModal" required type="text" />
-        </label>
-
-        <label>Email <span class="required">*</span>
-          <input id="storeEmailModal" required type="email" />
-        </label>
-
-        <label>Password <span class="required">*</span>
-          <input id="storePasswordModal" required type="password" />
-        </label>
-
-        <label>Contact Number
-          <input id="storeContact" type="tel" />
-        </label>
-
-        <fieldset class="location-fieldset">
-          <legend>Location</legend>
-
-          <label>Area <span class="required">*</span>
-            <input id="locArea" required type="text" />
-          </label>
-
-          <label>Road
-            <input id="locRoad" type="text" />
-          </label>
-
-          <label>Pincode <span class="required">*</span>
-            <input id="locPincode" required type="text" />
-          </label>
-
-          <label>Full Address
-            <textarea id="locFull" rows="3"></textarea>
-          </label>
-
-          <button type="button" id="getLocationBtn" class="btn-secondary">📍 Get My Address</button>
-          <p id="locationStatus"></p>
-        </fieldset>
-
-        <div class="form-actions">
-          <button type="button" id="cancelBtn" class="btn-secondary">Cancel</button>
-          <button type="button" id="createAccountModalBtn" class="btn-create">Create Account</button>
-          <button type="button" id="openStoreAfterCreateBtn" class="btn-create hidden">Open Store</button>
-        </div>
-      </form>
-
-      <div id="formMessage" class="form-message hidden"></div>
+  <div class="section-header">
+    <div>
+      <span class="section-kicker">EXPLORE</span>
+      <h2 class="section-title">Shop by Category</h2>
+      <p class="cat-sub">
+        Find clothing and products 
+      </p>
     </div>
   </div>
 
-  <!-- JS Files -->
-  <script src="home.js"></script>
+  <div class="cat-filter" role="tablist" aria-label="Product categories">
+
+    <button
+      type="button"
+      class="cat-box active"
+      data-category=""
+    >
+      All
+    </button>
+
+    <button
+      type="button"
+      class="cat-box"
+      data-category="women"
+    >
+      Women Wear
+    </button>
+
+    <button
+      type="button"
+      class="cat-box"
+      data-category="men"
+    >
+      Men Wear
+    </button>
+
+    <button
+      type="button"
+      class="cat-box"
+      data-category="kids"
+    >
+      Kids Wear
+    </button>
+
+    <button
+      type="button"
+      class="cat-box"
+      data-category="winter"
+    >
+      Winter Wear
+    </button>
+
+    <button
+      type="button"
+      class="cat-box"
+      data-category="accessories"
+    >
+      Accessories
+    </button>
+
+  </div>
+
+</section>
+
+    <section class="info-strip full-width-section">
+      <div class="container">
+        <div id="locationNotice">Detecting your location...</div>
+      </div>
+    </section>
+
+    <section class="stores-section container" id="storesSection">
+      <h2 class="section-title">Nearby Stores</h2>
+      <div id="storeContainer" class="store-grid"></div>
+    </section>
+  </main>
+
+  <div id="setupModal" class="modal" style="display:none;">
+    <div class="modal-overlay" id="modalOverlay"></div>
+    <div class="modal-card">
+      <button class="modal-close" id="modalClose" aria-label="Close">&times;</button>
+      <div class="modal-body">
+        <h3 id="modalTitle">Setup Your Store</h3>
+        <p class="muted">Choose whether you have an account or need to register.</p>
+
+        <div class="account-choice">
+          <label><input type="radio" name="acctStatus" value="have" checked> I have an account</label>
+          <label><input type="radio" name="acctStatus" value="dont"> I don't have an account</label>
+        </div>
+
+        <div id="haveAccountSection" class="acct-section">
+          <p class="muted small">If you already have an account, enter email.</p>
+          <div class="input-group">
+            <input id="storeLoginEmail" type="email" placeholder="Store Email" />
+            <input id="storeLoginPassword" type="password" placeholder="Password" />
+          </div>
+          <button id="openStoreBtn" class="disabled-btn">Open Store</button>
+          <p id="storeLoginMsg" class="error-msg" style="display:none;"></p>
+        </div>
+
+        <form id="storeForm" class="acct-section hidden">
+
+  <!-- ==============================
+       BUSINESS DETAILS
+  =============================== -->
+
+  <div class="setup-section">
+
+    <div class="setup-section-heading">
+      <span class="setup-section-number">1</span>
+      <div>
+        <h4>Business Details</h4>
+        <p>Tell customers about your store.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+
+      <label>
+        Owner Name <span class="required">*</span>
+        <input
+          id="ownerNameModal"
+          required
+          type="text"
+          placeholder="Your full name"
+          autocomplete="name"
+        />
+      </label>
+
+      <label>
+        Store Name <span class="required">*</span>
+        <input
+          id="storeNameModal"
+          required
+          type="text"
+          placeholder="Name of your store"
+          autocomplete="organization"
+        />
+      </label>
+
+    </div>
+
+    <label>
+      Store Category <span class="required">*</span>
+
+      <select id="storeCategory" required>
+        <option value="" selected disabled>
+          Select Store Type
+        </option>
+
+        <option value="all">
+          All Categories (Mixed)
+        </option>
+
+        <option value="men">
+          Men Wear
+        </option>
+
+        <option value="women">
+          Women Wear
+        </option>
+
+        <option value="kids">
+          Kids Wear
+        </option>
+
+        <option value="winter">
+          Winter Wear
+        </option>
+
+        <option value="accessories">
+          Accessories
+        </option>
+      </select>
+
+      <small class="field-help">
+        Choose the category that best represents your store.
+      </small>
+    </label>
+
+    <label>
+      WhatsApp Business Number <span class="required">*</span>
+
+      <input
+        id="storeWhatsapp"
+        type="tel"
+        placeholder="+91 98765 43210"
+        autocomplete="tel"
+        required
+      />
+
+      <small class="field-help">
+        Customers can use this number to contact your store.
+      </small>
+    </label>
+
+  </div>
+
+
+  <!-- ==============================
+       ACCOUNT SECURITY
+  =============================== -->
+
+  <div class="setup-section">
+
+    <div class="setup-section-heading">
+      <span class="setup-section-number">2</span>
+
+      <div>
+        <h4>Account Security</h4>
+        <p>These details protect your store account.</p>
+      </div>
+    </div>
+
+    <div class="form-grid">
+
+      <label>
+        Email <span class="required">*</span>
+
+        <input
+          id="storeEmailModal"
+          required
+          type="email"
+          placeholder="you@example.com"
+          autocomplete="email"
+        />
+      </label>
+
+      <label>
+        Password <span class="required">*</span>
+
+        <input
+          id="storePasswordModal"
+          required
+          type="password"
+          placeholder="Create a strong password"
+          autocomplete="new-password"
+          minlength="6"
+        />
+
+        <small class="field-help">
+          Use at least 6 characters.
+        </small>
+      </label>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==============================
+       BUSINESS VERIFICATION
+  =============================== -->
+
+  <div class="setup-section verification-section">
+
+    <div class="setup-section-heading">
+      <span class="setup-section-number">3</span>
+
+      <div>
+        <h4>Business Verification</h4>
+        <p>Verify your business before creating the store.</p>
+      </div>
+    </div>
+
+
+    <label>
+      GSTIN <span class="required">*</span>
+
+      <div class="verification-input-row">
+
+        <input
+          id="gstinInput"
+          type="text"
+          placeholder="Enter your 15-digit GSTIN"
+          maxlength="15"
+          autocomplete="off"
+          autocapitalize="characters"
+          spellcheck="false"
+          required
+        />
+
+        <button
+          type="button"
+          id="verifyGstinBtn"
+          class="btn-verify"
+        >
+          Verify GSTIN
+        </button>
+
+      </div>
+
+      <small class="field-help">
+        Enter the GSTIN registered for this business.
+      </small>
+
+      <small class="field-help verification-hint">
+        Use the same business name associated with your GST registration.
+      </small>
+
+    </label>
+
+
+    <!-- GST verification result.
+         Kept hidden until the backend verification is connected. -->
+
+    <div
+      id="gstVerificationStatus"
+      class="verification-status hidden"
+      aria-live="polite"
+    ></div>
+
+
+    <!-- ==============================
+         OTP VERIFICATION
+    =============================== -->
+
+    <div
+      id="otpSection"
+      class="otp-section hidden"
+    >
+
+      <div class="otp-divider"></div>
+
+      <div class="otp-heading">
+        <span class="otp-check">✓</span>
+
+        <div>
+          <strong>OTP Verification</strong>
+
+          <p>
+            An OTP will be sent to the authorised contact
+            associated with this GSTIN.
+          </p>
+        </div>
+      </div>
+
+
+      <label>
+        Verification OTP
+
+        <input
+          id="gstOtpInput"
+          type="text"
+          inputmode="numeric"
+          maxlength="6"
+          placeholder="Enter 6-digit OTP"
+          autocomplete="one-time-code"
+        />
+      </label>
+
+
+      <div class="otp-actions">
+
+        <button
+          type="button"
+          id="verifyOtpBtn"
+          class="btn-verify"
+        >
+          Verify OTP
+        </button>
+
+        <button
+          type="button"
+          id="resendOtpBtn"
+          class="btn-link"
+        >
+          Resend OTP
+        </button>
+
+      </div>
+
+
+      <p
+        id="otpStatus"
+        class="status-msg"
+        aria-live="polite"
+      ></p>
+
+    </div>
+
+  </div>
+
+
+  <!-- ==============================
+       LOCATION
+  =============================== -->
+
+  <div class="setup-section">
+
+    <div class="setup-section-heading">
+      <span class="setup-section-number">4</span>
+
+      <div>
+        <h4>Store Location</h4>
+        <p>Help nearby customers find your store.</p>
+      </div>
+    </div>
+
+
+    <fieldset class="location-fieldset">
+
+      <legend>Store Address</legend>
+
+      <div class="form-grid">
+
+        <label>
+          Area <span class="required">*</span>
+
+          <input
+            id="locArea"
+            required
+            type="text"
+            placeholder="Area / locality"
+          />
+        </label>
+
+        <label>
+          Road
+
+          <input
+            id="locRoad"
+            type="text"
+            placeholder="Road / street"
+          />
+        </label>
+
+      </div>
+
+
+      <label>
+        Pincode <span class="required">*</span>
+
+        <input
+          id="locPincode"
+          required
+          type="text"
+          inputmode="numeric"
+          placeholder="6-digit pincode"
+        />
+      </label>
+
+
+      <label>
+        Full Address
+
+        <textarea
+          id="locFull"
+          rows="2"
+          placeholder="Complete store address"
+        ></textarea>
+      </label>
+
+
+      <button
+        type="button"
+        id="getLocationBtn"
+        class="btn-secondary location-btn"
+      >
+        <svg
+          width="15"
+          height="15"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          aria-hidden="true"
+        >
+          <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"></path>
+          <circle cx="12" cy="10" r="3"></circle>
+        </svg>
+
+        Use My Location
+      </button>
+
+
+      <p
+        id="locationStatus"
+        class="status-msg"
+        aria-live="polite"
+      ></p>
+
+    </fieldset>
+
+  </div>
+
+
+  <!-- ==============================
+       ACTIONS
+  =============================== -->
+
+  <div class="form-actions">
+
+    <button
+      type="button"
+      id="cancelBtn"
+      class="btn-secondary"
+    >
+      Cancel
+    </button>
+
+    <button
+      type="button"
+      id="createAccountModalBtn"
+      class="btn-create"
+    >
+      Create Store
+    </button>
+
+    <button
+      type="button"
+      id="openStoreAfterCreateBtn"
+      class="btn-create hidden"
+    >
+      Open Store
+    </button>
+
+  </div>
+
+</form>
+        <div id="formMessage" class="form-message hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="notiModal" class="noti-modal hidden">
+    <div class="noti-card" id="notiCard">
+      <div class="noti-head">
+        <div class="noti-left">
+          <div class="noti-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor">
+              <path d="M12 22c1.2 0 2.2-1 2.2-2.2h-4.4C9.8 21 10.8 22 12 22Z" stroke-width="2"/>
+              <path d="M18 8a6 6 0 10-12 0c0 7-3 7-3 7h18s-3 0-3-7Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="noti-title">Enable Notifications</div>
+            <div class="noti-subtitle">Get updates from nearby stores</div>
+          </div>
+        </div>
+        <button class="noti-close" id="notiCloseBtn" title="Close">✕</button>
+      </div>
+      <div class="noti-text">
+        We’ll notify you when stores confirm availability of items you liked and when new collections arrive.
+      </div>
+      <div class="noti-actions">
+        <button id="notiAllowBtn" class="noti-btn primary">Enable</button>
+        <button id="notiLaterBtn" class="noti-btn">Not now</button>
+      </div>
+      <div class="noti-note">You can change this anytime in browser settings.</div>
+    </div>
+  </div>
+  
   <script src="script.js"></script>
   <script src="storesetup.js"></script>
+  <script src="push.js"></script>
+  <script src="notification.js"></script>
   <script src="location.js"></script>
 
-  <!-- Small inline scripts that were already there -->
   <script>
-  const profileBtn = document.getElementById("profileBtn");
-  const dropdown = document.getElementById("accountDropdown");
+    // Dropdown Handling
+    const profileBtn = document.getElementById("profileBtn");
+    const dropdown = document.getElementById("accountDropdown");
 
-  profileBtn.addEventListener("click", () => {
-    dropdown.classList.toggle("hidden");
-  });
+    if (profileBtn && dropdown) {
+      profileBtn.addEventListener("click", () => {
+        dropdown.classList.toggle("hidden");
+      });
 
-  document.addEventListener("click", (e) => {
-    if (!profileBtn.contains(e.target) && !dropdown.contains(e.target)) {
-      dropdown.classList.add("hidden");
+      document.addEventListener("click", (e) => {
+        if (!profileBtn.contains(e.target) && !dropdown.contains(e.target)) {
+          dropdown.classList.add("hidden");
+        }
+      });
     }
-  });
-</script>
 
-  <script>
-  let slides = document.querySelectorAll('.slide');
-  let dots = document.querySelectorAll('.dot');
-  let index = 0;
+    // Auto open Setup Store modal
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("openStore") === "1") {
+      const modal = document.getElementById("setupModal");
+      if (modal) modal.style.display = "flex";
+    }
 
-  function showSlide(n) {
-    slides.forEach((slide, i) => slide.classList.toggle('active', i === n));
-    dots.forEach((dot, i) => dot.classList.toggle('active', i === n));
-  }
-
-  setInterval(() => {
-    index = (index + 1) % slides.length;
-    showSlide(index);
-  }, 3500);
-
-  dots.forEach((dot, i) => {
-    dot.addEventListener('click', () => {
-      index = i;
-      showSlide(index);
+    // Scroll Logic
+    document.getElementById("findBtnHero")?.addEventListener("click", () => {
+      document.getElementById("storesSection")?.scrollIntoView({ behavior: "smooth" });
     });
-  });
-</script>
 
-<script>
-  document.getElementById("findBtnHero")?.addEventListener("click", () => {
-    document
-      .getElementById("storesSection")
-      ?.scrollIntoView({ behavior: "smooth" });
-  });
-</script>
-<script>
-  const logoutBtn = document.getElementById("logoutBtn");
-
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", () => {
-      localStorage.removeItem("userId");
-
-      alert("Logged out successfully!");
-      window.location.href = "/login.html";
+    document.getElementById("browseBtnHero")?.addEventListener("click", () => {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      const focusTarget = window.matchMedia("(min-width: 768px)").matches
+        ? document.getElementById("searchInput")
+        : document.getElementById("searchInputMobile");
+      focusTarget?.focus();
     });
-  }
-</script>
+  </script>
 
 </body>
 </html>

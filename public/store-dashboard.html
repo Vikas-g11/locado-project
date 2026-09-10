@@ -1,41 +1,250 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>Store Dashboard | LOCADO</title>
 
+  <!-- Main LOCADO styles -->
   <link rel="stylesheet" href="style.css">
+
+  <!-- Store dashboard styles -->
   <link rel="stylesheet" href="store-dashboard.css">
 </head>
+
 <body>
 
-<header class="nav-wrap">
-  <div class="nav-left">
-    <a class="brand" href="/">
-      <img src="logo.png" class="brand-logo">
-      <div class="brand-text">
-        <span class="brand-title">LOCADO</span>
-        <small class="brand-sub">Store Dashboard</small>
+  <!-- =====================================================
+       TOP NAVIGATION
+  ====================================================== -->
+
+  <header class="nav-wrap dashboard-nav">
+
+    <div class="nav-left">
+
+      <!-- Back to LOCADO -->
+      <a href="/" class="dashboard-back" aria-label="Back to LOCADO">
+        <span class="back-arrow" aria-hidden="true">←</span>
+        <span class="back-text">Back</span>
+      </a>
+
+      <!-- LOCADO Brand -->
+      <a class="brand" href="/" aria-label="LOCADO Home">
+
+        <img
+          src="logo.png"
+          class="brand-logo"
+          alt="LOCADO logo"
+        >
+
+        <div class="brand-text">
+          <span class="brand-title">LOCADO</span>
+          <small class="brand-sub">STORE DASHBOARD</small>
+        </div>
+
+      </a>
+
+    </div>
+
+  </header>
+
+
+  <!-- =====================================================
+       MAIN DASHBOARD
+  ====================================================== -->
+
+  <main class="dash-container">
+
+    <!-- ===================================================
+         DASHBOARD HEADER
+    ==================================================== -->
+
+    <section class="dash-header">
+
+      <div class="header-left">
+        <p class="dashboard-eyebrow">STORE MANAGEMENT</p>
+
+        <h1 id="storeName">
+          Store Dashboard
+        </h1>
       </div>
-    </a>
-  </div>
-</header>
 
-<main class="dash-container">
 
-  <section class="dash-header">
-    <h1 id="storeName">Store Dashboard</h1>
-    <button id="addProductBtn" class="btn-primary">+ Add New Product</button>
-  </section>
+      <div class="header-actions">
 
-  <section>
-    <h2>Your Products</h2>
-    <div id="productList" class="product-grid"></div>
-  </section>
+        <button
+          id="addProductBtn"
+          class="btn-primary"
+          type="button"
+        >
+          + Add New Product
+        </button>
 
-</main>
+        <button
+          id="deleteStoreBtn"
+          class="delete-store-btn"
+          type="button"
+        >
+          Remove Store
+        </button>
 
-<script src="store-dashboard.js"></script>
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         STORE STATISTICS
+    ==================================================== -->
+
+    <section
+      class="stats-section"
+      aria-label="Store statistics"
+    >
+
+      <div class="stat-box">
+
+        <p
+          class="stat-number"
+          id="statTotal"
+        >
+          0
+        </p>
+
+        <p class="stat-label">
+          Total Products
+        </p>
+
+      </div>
+
+
+      <div class="stat-box">
+
+        <p
+          class="stat-number"
+          id="statStock"
+        >
+          0
+        </p>
+
+        <p class="stat-label">
+          Total Stock
+        </p>
+
+      </div>
+
+
+      <div class="stat-box">
+
+        <p
+          class="stat-number"
+          id="statHidden"
+        >
+          0
+        </p>
+
+        <p class="stat-label">
+          Hidden Items
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ===================================================
+         SEARCH + SORT
+    ==================================================== -->
+
+    <section
+      class="filter-bar"
+      aria-label="Product filters"
+    >
+
+      <div class="search-wrapper">
+
+        <span
+          class="search-icon"
+          aria-hidden="true"
+        >
+          ⌕
+        </span>
+
+        <input
+          type="text"
+          id="storeSearch"
+          placeholder="Search your products..."
+          autocomplete="off"
+        >
+
+      </div>
+
+
+      <select
+        id="sortSelect"
+        aria-label="Sort products"
+      >
+
+        <option value="newest">
+          Newest
+        </option>
+
+        <option value="priceLow">
+          Price: Low to High
+        </option>
+
+        <option value="priceHigh">
+          Price: High to Low
+        </option>
+
+        <option value="stockLow">
+          Low Stock First
+        </option>
+
+      </select>
+
+    </section>
+
+
+    <!-- ===================================================
+         PRODUCTS
+    ==================================================== -->
+
+    <section class="products-section">
+
+      <div class="products-heading">
+
+        <div>
+          <p class="section-eyebrow">
+            INVENTORY
+          </p>
+
+          <h2>
+            Your Products
+          </h2>
+        </div>
+
+      </div>
+
+
+      <div
+        id="productList"
+        class="product-grid"
+      ></div>
+
+    </section>
+
+  </main>
+
+
+  <!-- =====================================================
+       DASHBOARD JAVASCRIPT
+  ====================================================== -->
+
+  <script src="store-dashboard.js?v=20260828"></script>
+
 </body>
+
 </html>
